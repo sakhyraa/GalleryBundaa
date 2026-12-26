@@ -27,22 +27,21 @@
                     colors: {
                         cream: {
                             50: '#FDFBF7',
-                            100: '#F8F3EB',
-                            200: '#EFE5D5',
-                            300: '#E3D1B8',
+                            100: '#F8F4EE',
+                            200: '#EDE5F2',
+                            300: '#DFD2E8',
                         },
-                        rosebrand: {
-                            100: '#F6E8E8',
-                            200: '#ECD1D1',
-                            400: '#D49A9A',
-                            500: '#C47E7E',
-                            600: '#A96262',
-                        },
-                        cocoa: {
-                            500: '#8C6D5A',
-                            600: '#6E5241',
-                            700: '#543D30',
-                            800: '#3B2B22',
+                        lilac: {
+                            50: '#F8F5FC',
+                            100: '#F0E9F8',
+                            200: '#E2D4F2',
+                            300: '#CBB4E6',
+                            400: '#AF8CD8',
+                            500: '#9267C4',
+                            600: '#764DA8',
+                            700: '#5C3A85',
+                            800: '#3D2658',
+                            900: '#2A193E',
                         }
                     }
                 }
@@ -62,22 +61,22 @@
         }
     </style>
 </head>
-<body class="bg-cream-50 text-cocoa-800 font-sans antialiased selection:bg-rosebrand-200 selection:text-cocoa-800">
+<body class="bg-cream-50 text-lilac-900 font-sans antialiased selection:bg-lilac-200 selection:text-lilac-900">
 
     <!-- ==================== ADMIN BAR (Hanya Muncul Saat Admin Login) ==================== -->
-    <div id="adminBanner" class="hidden sticky top-0 z-50 bg-cocoa-800 text-white px-4 py-2.5 shadow-md border-b border-cocoa-700">
+    <div id="adminBanner" class="hidden sticky top-0 z-50 bg-lilac-900 text-white px-4 py-2.5 shadow-md border-b border-lilac-800">
         <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2 text-xs">
             <div class="flex items-center gap-2">
                 <span class="w-2 h-2 rounded-full bg-green-400 animate-pulse"></span>
                 <span class="font-semibold">Mode Admin Aktif</span>
-                <span id="adminEmailLabel" class="text-cream-200/80 hidden sm:inline"></span>
+                <span id="adminEmailLabel" class="text-lilac-200 hidden sm:inline"></span>
             </div>
             <div class="flex items-center gap-2">
-                <button onclick="openAdminDashboard('create')" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-rosebrand-500 hover:bg-rosebrand-600 text-white font-semibold transition-colors">
+                <button onclick="openAdminDashboard('create')" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-lilac-500 hover:bg-lilac-600 text-white font-semibold transition-colors">
                     <i data-lucide="plus" class="w-3.5 h-3.5"></i>
                     Tambah Sepatu
                 </button>
-                <button onclick="openAdminDashboard('list')" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-cocoa-700 hover:bg-cocoa-600 text-cream-100 font-semibold transition-colors">
+                <button onclick="openAdminDashboard('list')" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-lilac-700 hover:bg-lilac-600 text-lilac-50 font-semibold transition-colors">
                     <i data-lucide="layout-list" class="w-3.5 h-3.5"></i>
                     Kelola Katalog
                 </button>
@@ -89,105 +88,105 @@
         </div>
     </div>
 
-    <!-- ==================== HEADER & NAVIGASI (Customer View Bersih) ==================== -->
-    <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-cream-200 shadow-sm">
+    <!-- ==================== HEADER & NAVIGASI ==================== -->
+    <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-lilac-200/70 shadow-sm">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between items-center h-16 md:h-20">
                 <a href="#beranda" class="flex items-center gap-2.5 group">
-                    <div class="w-10 h-10 rounded-full bg-rosebrand-100 flex items-center justify-center text-rosebrand-600 group-hover:bg-rosebrand-500 group-hover:text-white transition-colors">
+                    <div class="w-10 h-10 rounded-full bg-lilac-100 flex items-center justify-center text-lilac-600 group-hover:bg-lilac-500 group-hover:text-white transition-colors">
                         <i data-lucide="sparkles" class="w-5 h-5"></i>
                     </div>
                     <div class="leading-tight">
-                        <span class="font-serif text-lg md:text-xl font-bold text-cocoa-800 block tracking-tight">Gallery Bunda</span>
-                        <span class="text-[10px] md:text-xs font-medium tracking-widest uppercase text-rosebrand-600 block">Sewa Sepatu</span>
+                        <span class="font-serif text-lg md:text-xl font-bold text-lilac-900 block tracking-tight">Gallery Bunda</span>
+                        <span class="text-[10px] md:text-xs font-medium tracking-widest uppercase text-lilac-600 block">Sewa Sepatu</span>
                     </div>
                 </a>
 
                 <nav class="hidden md:flex items-center gap-8">
-                    <a href="#beranda" class="text-sm font-medium text-cocoa-700 hover:text-rosebrand-600 transition-colors">Beranda</a>
-                    <a href="#katalog" class="text-sm font-medium text-cocoa-700 hover:text-rosebrand-600 transition-colors">Katalog Sepatu</a>
-                    <a href="#info" class="text-sm font-medium text-cocoa-700 hover:text-rosebrand-600 transition-colors">Info & Syarat Sewa</a>
+                    <a href="#beranda" class="text-sm font-medium text-lilac-800 hover:text-lilac-500 transition-colors">Beranda</a>
+                    <a href="#katalog" class="text-sm font-medium text-lilac-800 hover:text-lilac-500 transition-colors">Katalog Sepatu</a>
+                    <a href="#info" class="text-sm font-medium text-lilac-800 hover:text-lilac-500 transition-colors">Info & Syarat Sewa</a>
                 </nav>
 
                 <div class="flex items-center gap-2 sm:gap-3">
-                    <a id="headerWaLink" href="https://wa.me/6281234567890?text=Halo%20Admin%20Gallery%20Bunda,%20saya%20ingin%20tanya%20katalog%20sewa%20sepatu." target="_blank" rel="noopener noreferrer"
+                    <a id="headerWaLink" href="https://wa.me/6287753979707?text=Halo%20Admin%20Gallery%20Bunda,%20saya%20ingin%20tanya%20katalog%20sewa%20sepatu." target="_blank" rel="noopener noreferrer"
                        class="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-green-600 text-white hover:bg-green-700 transition-all shadow-sm">
                         <i data-lucide="message-circle" class="w-4 h-4"></i>
                         <span class="hidden sm:inline">Tanya Admin</span>
                         <span class="sm:hidden">WA</span>
                     </a>
-                    <button onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-lg text-cocoa-700 hover:bg-cream-100 transition-colors" aria-label="Menu">
+                    <button onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-lg text-lilac-800 hover:bg-lilac-100 transition-colors" aria-label="Menu">
                         <i data-lucide="menu" class="w-6 h-6"></i>
                     </button>
                 </div>
             </div>
         </div>
 
-        <div id="mobileMenu" class="hidden md:hidden bg-white border-b border-cream-200 px-4 py-3 space-y-2 shadow-lg">
-            <a href="#beranda" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-sm font-medium text-cocoa-700 hover:bg-cream-100">Beranda</a>
-            <a href="#katalog" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-sm font-medium text-cocoa-700 hover:bg-cream-100">Katalog Sepatu</a>
-            <a href="#info" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-sm font-medium text-cocoa-700 hover:bg-cream-100">Info & Syarat Sewa</a>
+        <div id="mobileMenu" class="hidden md:hidden bg-white border-b border-lilac-200 px-4 py-3 space-y-2 shadow-lg">
+            <a href="#beranda" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-sm font-medium text-lilac-800 hover:bg-lilac-50">Beranda</a>
+            <a href="#katalog" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-sm font-medium text-lilac-800 hover:bg-lilac-50">Katalog Sepatu</a>
+            <a href="#info" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-sm font-medium text-lilac-800 hover:bg-lilac-50">Info & Syarat Sewa</a>
         </div>
     </header>
 
     <!-- ==================== HERO SECTION ==================== -->
-    <section id="beranda" class="relative overflow-hidden bg-gradient-to-br from-cream-100 via-white to-rosebrand-100/50 border-b border-cream-200">
-        <div class="absolute top-0 right-0 -translate-y-12 translate-x-12 w-72 h-72 rounded-full bg-rosebrand-200/30 blur-3xl pointer-events-none"></div>
-        <div class="absolute bottom-0 left-0 translate-y-12 -translate-x-12 w-72 h-72 rounded-full bg-cream-300/30 blur-3xl pointer-events-none"></div>
+    <section id="beranda" class="relative overflow-hidden bg-gradient-to-br from-cream-100 via-white to-lilac-100/80 border-b border-lilac-200/70">
+        <div class="absolute top-0 right-0 -translate-y-12 translate-x-12 w-72 h-72 rounded-full bg-lilac-200/50 blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-0 left-0 translate-y-12 -translate-x-12 w-72 h-72 rounded-full bg-cream-200/60 blur-3xl pointer-events-none"></div>
 
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-20 lg:py-24 relative z-10">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
                 <div class="lg:col-span-7 text-center lg:text-left">
-                    <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white border border-rosebrand-200 text-rosebrand-600 text-xs font-semibold tracking-wide mb-5 shadow-sm">
+                    <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white border border-lilac-200 text-lilac-600 text-xs font-semibold tracking-wide mb-5 shadow-sm">
                         <i data-lucide="award" class="w-3.5 h-3.5"></i> Bersih, Higienis & Terawat
                     </span>
-                    <h1 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-cocoa-800 leading-tight mb-4">
-                        Tampil Anggun di Setiap Acara Bersama <span class="text-rosebrand-600 italic">Gallery Bunda</span>
+                    <h1 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-lilac-900 leading-tight mb-4">
+                        Tampil Anggun di Setiap Acara Bersama <span class="text-lilac-600 italic">Gallery Bunda</span>
                     </h1>
-                    <p class="text-cocoa-600 text-sm sm:text-base lg:text-lg max-w-2xl mx-auto lg:mx-0 mb-8 leading-relaxed">
+                    <p class="text-lilac-800/80 text-sm sm:text-base lg:text-lg max-w-2xl mx-auto lg:mx-0 mb-8 leading-relaxed">
                         Solusi sewa sepatu berkualitas untuk pesta, wisuda, lamaran, kantor, hingga acara keluarga. Lengkap dengan panduan ukuran insole (CM) yang akurat dan booking mudah via WhatsApp.
                     </p>
                     <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3">
-                        <a href="#katalog" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-cocoa-800 text-white font-semibold text-sm hover:bg-cocoa-700 transition-all shadow-md hover:shadow-lg">
+                        <a href="#katalog" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-lilac-700 text-white font-semibold text-sm hover:bg-lilac-800 transition-all shadow-md hover:shadow-lg">
                             <span>Lihat Katalog</span>
                             <i data-lucide="arrow-down-right" class="w-4 h-4"></i>
                         </a>
-                        <a href="#info" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-white text-cocoa-800 border border-cream-300 font-semibold text-sm hover:bg-cream-100 transition-all">
-                            <i data-lucide="info" class="w-4 h-4 text-rosebrand-500"></i>
-                            <span>Syarat & Ketentuan</span>
-                        </a>
+                        <button onclick="openTermsPdfModal()" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-white text-lilac-800 border border-lilac-300 font-semibold text-sm hover:bg-lilac-50 transition-all shadow-sm">
+                            <i data-lucide="file-text" class="w-4 h-4 text-lilac-500"></i>
+                            <span>Syarat & Ketentuan (PDF)</span>
+                        </button>
                     </div>
-                    <div class="mt-8 pt-6 border-t border-cream-200/80 grid grid-cols-3 gap-4 max-w-md mx-auto lg:mx-0">
+                    <div class="mt-8 pt-6 border-t border-lilac-200/80 grid grid-cols-3 gap-4 max-w-md mx-auto lg:mx-0">
                         <div>
-                            <p class="font-serif text-xl sm:text-2xl font-bold text-cocoa-800">50+</p>
-                            <p class="text-[11px] sm:text-xs text-cocoa-500">Koleksi Sepatu</p>
+                            <p class="font-serif text-xl sm:text-2xl font-bold text-lilac-900">50+</p>
+                            <p class="text-[11px] sm:text-xs text-lilac-600">Koleksi Sepatu</p>
                         </div>
                         <div>
-                            <p class="font-serif text-xl sm:text-2xl font-bold text-cocoa-800">3 Hari</p>
-                            <p class="text-[11px] sm:text-xs text-cocoa-500">Durasi Sewa</p>
+                            <p class="font-serif text-xl sm:text-2xl font-bold text-lilac-900">Per Hari</p>
+                            <p class="text-[11px] sm:text-xs text-lilac-600">Harga Sewa</p>
                         </div>
                         <div>
-                            <p class="font-serif text-xl sm:text-2xl font-bold text-cocoa-800">100%</p>
-                            <p class="text-[11px] sm:text-xs text-cocoa-500">Siap Pakai</p>
+                            <p class="font-serif text-xl sm:text-2xl font-bold text-lilac-900">100%</p>
+                            <p class="text-[11px] sm:text-xs text-lilac-600">Siap Pakai</p>
                         </div>
                     </div>
                 </div>
 
                 <div class="lg:col-span-5 relative hidden sm:block">
                     <div class="relative mx-auto max-w-sm lg:max-w-md">
-                        <div class="aspect-[4/5] rounded-3xl overflow-hidden shadow-2xl border-4 border-white bg-cream-200">
+                        <div class="aspect-[4/5] rounded-3xl overflow-hidden shadow-2xl border-4 border-white bg-lilac-100">
                             <img src="https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=800&q=80" 
                                  alt="Koleksi Sepatu Elegan Gallery Bunda" 
-                                 onerror="this.src='https://placehold.co/600x750/F6E8E8/543D30?text=Gallery+Bunda'"
+                                 onerror="this.src='https://placehold.co/600x750/F0E9F8/3D2658?text=Gallery+Bunda'"
                                  class="w-full h-full object-cover hover:scale-105 transition-transform duration-700">
                         </div>
-                        <div class="absolute -bottom-5 -left-6 bg-white p-4 rounded-2xl shadow-xl border border-cream-200 flex items-center gap-3">
+                        <div class="absolute -bottom-5 -left-6 bg-white p-4 rounded-2xl shadow-xl border border-lilac-200 flex items-center gap-3">
                             <div class="w-10 h-10 rounded-full bg-green-100 text-green-600 flex items-center justify-center">
                                 <i data-lucide="message-circle" class="w-5 h-5"></i>
                             </div>
                             <div>
-                                <p class="text-xs font-bold text-cocoa-800">Tanya Ketersediaan</p>
-                                <p class="text-[11px] text-cocoa-500">Respon Cepat Admin WA</p>
+                                <p class="text-xs font-bold text-lilac-900">Tanya Ketersediaan</p>
+                                <p class="text-[11px] text-lilac-600">Respon Cepat Admin WA</p>
                             </div>
                         </div>
                     </div>
@@ -200,31 +199,31 @@
     <main id="katalog" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
             <div>
-                <h2 class="font-serif text-2xl sm:text-3xl font-bold text-cocoa-800">Katalog Sepatu</h2>
-                <p class="text-xs sm:text-sm text-cocoa-500 mt-1">Klik produk untuk memilih ukuran (insole cm) dan cek ketersediaan via WhatsApp.</p>
+                <h2 class="font-serif text-2xl sm:text-3xl font-bold text-lilac-900">Katalog Sepatu</h2>
+                <p class="text-xs sm:text-sm text-lilac-700/75 mt-1">Klik produk untuk memilih ukuran (insole cm) dan cek ketersediaan via WhatsApp.</p>
             </div>
             <div class="flex items-center gap-2 self-start md:self-auto">
-                <span id="syncIndicator" class="hidden inline-flex items-center gap-1.5 text-[11px] font-medium text-cocoa-500 bg-cream-100 px-2.5 py-1 rounded-full">
+                <span id="syncIndicator" class="hidden inline-flex items-center gap-1.5 text-[11px] font-medium text-lilac-700 bg-lilac-100 px-2.5 py-1 rounded-full">
                     <span class="w-1.5 h-1.5 rounded-full bg-green-500"></span> Live
                 </span>
-                <p id="catalogCount" class="text-xs font-semibold text-rosebrand-600 bg-rosebrand-100 px-3 py-1.5 rounded-full">
+                <p id="catalogCount" class="text-xs font-semibold text-lilac-700 bg-lilac-100 px-3 py-1.5 rounded-full border border-lilac-200">
                     Memuat koleksi...
                 </p>
             </div>
         </div>
 
         <!-- Search & Filter Bar -->
-        <div class="bg-white rounded-2xl p-4 sm:p-5 border border-cream-200 shadow-sm mb-8 space-y-4">
+        <div class="bg-white rounded-2xl p-4 sm:p-5 border border-lilac-200 shadow-sm mb-8 space-y-4">
             <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
                 <div class="md:col-span-6 relative">
-                    <i data-lucide="search" class="w-4 h-4 text-cocoa-500 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                    <i data-lucide="search" class="w-4 h-4 text-lilac-500 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
                     <input type="text" id="searchInput" oninput="applyFilters()" placeholder="Cari nama sepatu (contoh: Heels, Pantofel, Sneakers)..." 
-                           class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-cream-50 border border-cream-200 text-sm text-cocoa-800 placeholder:text-cocoa-500/60 focus:outline-none focus:ring-2 focus:ring-rosebrand-400 focus:border-transparent transition-all">
+                           class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-cream-50 border border-lilac-200 text-sm text-lilac-900 placeholder:text-lilac-400 focus:outline-none focus:ring-2 focus:ring-lilac-400 focus:border-transparent transition-all">
                 </div>
 
                 <div class="md:col-span-3 relative">
                     <select id="categoryFilter" onchange="applyFilters()" 
-                            class="w-full px-3.5 py-2.5 rounded-xl bg-cream-50 border border-cream-200 text-sm text-cocoa-800 focus:outline-none focus:ring-2 focus:ring-rosebrand-400 transition-all">
+                            class="w-full px-3.5 py-2.5 rounded-xl bg-cream-50 border border-lilac-200 text-sm text-lilac-900 focus:outline-none focus:ring-2 focus:ring-lilac-400 transition-all">
                         <option value="Semua">Semua Kategori</option>
                         <option value="Heels">Heels</option>
                         <option value="Pantofel">Pantofel</option>
@@ -236,7 +235,7 @@
 
                 <div class="md:col-span-3 relative">
                     <select id="sizeFilter" onchange="applyFilters()" 
-                            class="w-full px-3.5 py-2.5 rounded-xl bg-cream-50 border border-cream-200 text-sm text-cocoa-800 focus:outline-none focus:ring-2 focus:ring-rosebrand-400 transition-all">
+                            class="w-full px-3.5 py-2.5 rounded-xl bg-cream-50 border border-lilac-200 text-sm text-lilac-900 focus:outline-none focus:ring-2 focus:ring-lilac-400 transition-all">
                         <option value="Semua">Semua Ukuran (Size)</option>
                         <option value="32">Size 32</option>
                         <option value="33">Size 33</option>
@@ -254,128 +253,126 @@
             </div>
 
             <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" id="categoryPills">
-                <button onclick="selectCategoryPill('Semua')" data-cat="Semua" class="cat-pill px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap bg-cocoa-800 text-white transition-all">Semua</button>
-                <button onclick="selectCategoryPill('Heels')" data-cat="Heels" class="cat-pill px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap bg-cream-100 text-cocoa-700 hover:bg-cream-200 transition-all">Heels</button>
-                <button onclick="selectCategoryPill('Sepatu Pesta')" data-cat="Sepatu Pesta" class="cat-pill px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap bg-cream-100 text-cocoa-700 hover:bg-cream-200 transition-all">Sepatu Pesta</button>
-                <button onclick="selectCategoryPill('Pantofel')" data-cat="Pantofel" class="cat-pill px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap bg-cream-100 text-cocoa-700 hover:bg-cream-200 transition-all">Pantofel</button>
-                <button onclick="selectCategoryPill('Sneakers')" data-cat="Sneakers" class="cat-pill px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap bg-cream-100 text-cocoa-700 hover:bg-cream-200 transition-all">Sneakers</button>
-                <button onclick="selectCategoryPill('Sepatu Anak')" data-cat="Sepatu Anak" class="cat-pill px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap bg-cream-100 text-cocoa-700 hover:bg-cream-200 transition-all">Sepatu Anak</button>
+                <button onclick="selectCategoryPill('Semua')" data-cat="Semua" class="cat-pill px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap bg-lilac-700 text-white transition-all">Semua</button>
+                <button onclick="selectCategoryPill('Heels')" data-cat="Heels" class="cat-pill px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap bg-lilac-50 text-lilac-800 hover:bg-lilac-100 transition-all">Heels</button>
+                <button onclick="selectCategoryPill('Sepatu Pesta')" data-cat="Sepatu Pesta" class="cat-pill px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap bg-lilac-50 text-lilac-800 hover:bg-lilac-100 transition-all">Sepatu Pesta</button>
+                <button onclick="selectCategoryPill('Pantofel')" data-cat="Pantofel" class="cat-pill px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap bg-lilac-50 text-lilac-800 hover:bg-lilac-100 transition-all">Pantofel</button>
+                <button onclick="selectCategoryPill('Sneakers')" data-cat="Sneakers" class="cat-pill px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap bg-lilac-50 text-lilac-800 hover:bg-lilac-100 transition-all">Sneakers</button>
+                <button onclick="selectCategoryPill('Sepatu Anak')" data-cat="Sepatu Anak" class="cat-pill px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap bg-lilac-50 text-lilac-800 hover:bg-lilac-100 transition-all">Sepatu Anak</button>
             </div>
         </div>
 
         <!-- Product Grid -->
         <div id="catalogGrid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-5">
-            <div class="col-span-full py-12 text-center text-cocoa-500 text-sm">
+            <div class="col-span-full py-12 text-center text-lilac-600 text-sm">
                 Memuat katalog sepatu terbaru...
             </div>
         </div>
 
         <!-- Empty State -->
-        <div id="emptyState" class="hidden text-center py-16 bg-white rounded-2xl border border-cream-200">
-            <div class="w-16 h-16 mx-auto rounded-full bg-cream-100 flex items-center justify-center text-cocoa-500 mb-3">
+        <div id="emptyState" class="hidden text-center py-16 bg-white rounded-2xl border border-lilac-200">
+            <div class="w-16 h-16 mx-auto rounded-full bg-lilac-50 flex items-center justify-center text-lilac-500 mb-3">
                 <i data-lucide="search-x" class="w-8 h-8"></i>
             </div>
-            <h3 class="font-serif text-lg font-bold text-cocoa-800">Sepatu tidak ditemukan</h3>
-            <p class="text-sm text-cocoa-500 mt-1 mb-4">Coba ubah kata kunci pencarian atau filter ukuran Anda.</p>
-            <button onclick="resetFilters()" class="px-5 py-2 rounded-full bg-rosebrand-500 text-white text-xs font-semibold hover:bg-rosebrand-600 transition-colors">
+            <h3 class="font-serif text-lg font-bold text-lilac-900">Sepatu tidak ditemukan</h3>
+            <p class="text-sm text-lilac-600 mt-1 mb-4">Coba ubah kata kunci pencarian atau filter ukuran Anda.</p>
+            <button onclick="resetFilters()" class="px-5 py-2 rounded-full bg-lilac-600 text-white text-xs font-semibold hover:bg-lilac-700 transition-colors">
                 Reset Filter
             </button>
         </div>
     </main>
 
-    <!-- ==================== SEKSI INFO GALLERY & SYARAT SEWA ==================== -->
-    <section id="info" class="bg-white border-t border-cream-200 py-14 md:py-20">
+    <!-- ==================== SEKSI INFO GALLERY & SYARAT SEWA (PDF GDRIVE) ==================== -->
+    <section id="info" class="bg-white border-t border-lilac-200/70 py-14 md:py-20">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center max-w-2xl mx-auto mb-12">
-                <span class="text-xs font-semibold uppercase tracking-widest text-rosebrand-600">Informasi Penting</span>
-                <h2 class="font-serif text-2xl sm:text-3xl font-bold text-cocoa-800 mt-2">Tentang Gallery Bunda & Syarat Sewa</h2>
-                <p class="text-sm text-cocoa-500 mt-2">Mohon baca ketentuan berikut sebelum melakukan booking agar proses penyewaan berjalan lancar dan nyaman.</p>
+                <span class="text-xs font-semibold uppercase tracking-widest text-lilac-600">Informasi Penting</span>
+                <h2 class="font-serif text-2xl sm:text-3xl font-bold text-lilac-900 mt-2">Tentang Gallery Bunda & Syarat Sewa</h2>
+                <p class="text-sm text-lilac-700/80 mt-2">Mohon baca dokumen syarat & ketentuan sebelum melakukan booking agar proses penyewaan berjalan lancar.</p>
             </div>
 
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                <div class="bg-cream-50 rounded-2xl p-6 border border-cream-200 flex flex-col justify-between">
+                <!-- Info Lokasi, IG & WA -->
+                <div class="bg-cream-50 rounded-2xl p-6 border border-lilac-200 flex flex-col justify-between">
                     <div>
-                        <div class="w-12 h-12 rounded-xl bg-rosebrand-100 text-rosebrand-600 flex items-center justify-center mb-4">
+                        <div class="w-12 h-12 rounded-xl bg-lilac-100 text-lilac-600 flex items-center justify-center mb-4">
                             <i data-lucide="store" class="w-6 h-6"></i>
                         </div>
-                        <h3 class="font-serif text-xl font-bold text-cocoa-800 mb-3">Jam Operasional & Lokasi</h3>
-                        <ul class="space-y-3 text-sm text-cocoa-600">
+                        <h3 class="font-serif text-xl font-bold text-lilac-900 mb-4">Kontak & Lokasi Pusat</h3>
+                        <ul class="space-y-3.5 text-sm text-lilac-800/85">
                             <li class="flex items-start gap-2.5">
-                                <i data-lucide="clock" class="w-4 h-4 text-rosebrand-500 shrink-0 mt-0.5"></i>
+                                <i data-lucide="map-pin" class="w-4 h-4 text-lilac-500 shrink-0 mt-0.5"></i>
                                 <div>
-                                    <span class="font-semibold text-cocoa-800 block">Senin - Minggu</span>
-                                    <span>09.00 - 20.00 WIB</span>
+                                    <span class="font-semibold text-lilac-900 block">Alamat Pusat</span>
+                                    <span>Jl. Bareng Kulon VI No. 875</span>
                                 </div>
                             </li>
                             <li class="flex items-start gap-2.5">
-                                <i data-lucide="map-pin" class="w-4 h-4 text-rosebrand-500 shrink-0 mt-0.5"></i>
+                                <i data-lucide="instagram" class="w-4 h-4 text-lilac-500 shrink-0 mt-0.5"></i>
                                 <div>
-                                    <span class="font-semibold text-cocoa-800 block">Alamat Gallery</span>
-                                    <span>Jl. Mawar Melati No. 12, Surabaya, Jawa Timur (Dapat di-fitting langsung di tempat)</span>
+                                    <span class="font-semibold text-lilac-900 block">Instagram</span>
+                                    <a href="https://instagram.com/gallery_bunda81" target="_blank" rel="noopener noreferrer" class="text-lilac-600 hover:text-lilac-800 hover:underline font-medium">@gallery_bunda81</a>
                                 </div>
                             </li>
                             <li class="flex items-start gap-2.5">
-                                <i data-lucide="phone" class="w-4 h-4 text-rosebrand-500 shrink-0 mt-0.5"></i>
+                                <i data-lucide="phone" class="w-4 h-4 text-lilac-500 shrink-0 mt-0.5"></i>
                                 <div>
-                                    <span class="font-semibold text-cocoa-800 block">WhatsApp Admin</span>
-                                    <span>+62 812-3456-7890</span>
+                                    <span class="font-semibold text-lilac-900 block">WhatsApp Admin</span>
+                                    <span>0877-5397-9707</span>
                                 </div>
                             </li>
                         </ul>
                     </div>
-                    <a href="https://wa.me/6281234567890?text=Halo%20Admin%20Gallery%20Bunda,%20saya%20mau%20tanya%20lokasi%20dan%20info%20sewa%20sepatu." target="_blank" rel="noopener noreferrer"
-                       class="mt-6 w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-green-600 hover:bg-green-700 text-white text-sm font-semibold transition-colors">
+                    <a href="https://wa.me/6287753979707?text=Halo%20Admin%20Gallery%20Bunda,%20saya%20mau%20tanya%20lokasi%20dan%20info%20sewa%20sepatu." target="_blank" rel="noopener noreferrer"
+                       class="mt-6 w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-green-600 hover:bg-green-700 text-white text-sm font-semibold transition-colors shadow-sm">
                         <i data-lucide="message-circle" class="w-4 h-4"></i>
                         Chat Admin via WA
                     </a>
                 </div>
 
-                <div class="bg-cream-50 rounded-2xl p-6 border border-cream-200 lg:col-span-2">
-                    <div class="w-12 h-12 rounded-xl bg-cocoa-800 text-white flex items-center justify-center mb-4">
-                        <i data-lucide="file-check-2" class="w-6 h-6"></i>
+                <!-- Card Syarat & Ketentuan (Google Drive PDF Pop-up) -->
+                <div class="bg-gradient-to-br from-lilac-50 via-white to-cream-100 rounded-2xl p-6 sm:p-8 border border-lilac-200 lg:col-span-2 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-12 h-12 rounded-xl bg-lilac-700 text-white flex items-center justify-center shrink-0">
+                                <i data-lucide="file-text" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-serif text-xl sm:text-2xl font-bold text-lilac-900">Syarat & Ketentuan Sewa</h3>
+                                <p class="text-xs text-lilac-600">Dokumen resmi Gallery Bunda (Format PDF)</p>
+                            </div>
+                        </div>
+
+                        <p class="text-sm text-lilac-800/80 leading-relaxed mb-6">
+                            Seluruh ketentuan penyewaan—mulai dari tata cara booking, jaminan, durasi sewa <strong>per hari</strong>, pengembalian, hingga perawatan sepatu—tersedia lengkap dalam dokumen PDF resmi kami yang dapat Anda baca langsung di sini tanpa perlu meninggalkan halaman.
+                        </p>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs mb-6">
+                            <div class="bg-white/90 p-3.5 rounded-xl border border-lilac-200/80 flex items-center gap-2.5">
+                                <i data-lucide="calendar-clock" class="w-4 h-4 text-lilac-500 shrink-0"></i>
+                                <span class="font-medium text-lilac-900">Tarif Hitungan Per Hari</span>
+                            </div>
+                            <div class="bg-white/90 p-3.5 rounded-xl border border-lilac-200/80 flex items-center gap-2.5">
+                                <i data-lucide="shield-check" class="w-4 h-4 text-lilac-500 shrink-0"></i>
+                                <span class="font-medium text-lilac-900">Jaminan Identitas Asli</span>
+                            </div>
+                            <div class="bg-white/90 p-3.5 rounded-xl border border-lilac-200/80 flex items-center gap-2.5">
+                                <i data-lucide="sparkles" class="w-4 h-4 text-lilac-500 shrink-0"></i>
+                                <span class="font-medium text-lilac-900">Tidak Perlu Dicuci</span>
+                            </div>
+                        </div>
                     </div>
-                    <h3 class="font-serif text-xl font-bold text-cocoa-800 mb-4">Syarat & Ketentuan Booking</h3>
-                    
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
-                        <div class="bg-white p-4 rounded-xl border border-cream-200">
-                            <div class="flex items-center gap-2 font-semibold text-cocoa-800 mb-1.5">
-                                <i data-lucide="calendar-check" class="w-4 h-4 text-rosebrand-500"></i>
-                                <span>Booking & Pembayaran DP</span>
-                            </div>
-                            <p class="text-cocoa-600 text-xs leading-relaxed">
-                                Booking dianggap sah setelah membayar <strong>DP minimal 50%</strong> dari harga sewa. Pelunasan dilakukan saat pengambilan sepatu.
-                            </p>
-                        </div>
 
-                        <div class="bg-white p-4 rounded-xl border border-cream-200">
-                            <div class="flex items-center gap-2 font-semibold text-cocoa-800 mb-1.5">
-                                <i data-lucide="credit-card" class="w-4 h-4 text-rosebrand-500"></i>
-                                <span>Jaminan Penyewaan</span>
-                            </div>
-                            <p class="text-cocoa-600 text-xs leading-relaxed">
-                                Wajib meninggalkan <strong>1 kartu identitas asli (KTP/SIM/Kartu Pelajar)</strong> yang masih berlaku. Jaminan dikembalikan saat sepatu kembali.
-                            </p>
-                        </div>
-
-                        <div class="bg-white p-4 rounded-xl border border-cream-200">
-                            <div class="flex items-center gap-2 font-semibold text-cocoa-800 mb-1.5">
-                                <i data-lucide="clock-4" class="w-4 h-4 text-rosebrand-500"></i>
-                                <span>Durasi & Denda Keterlambatan</span>
-                            </div>
-                            <p class="text-cocoa-600 text-xs leading-relaxed">
-                                Durasi sewa standar adalah <strong>3 hari</strong> (H-1 ambil, H acara, H+1 kembali). Keterlambatan dikenakan denda <strong>Rp 15.000 / hari</strong>.
-                            </p>
-                        </div>
-
-                        <div class="bg-white p-4 rounded-xl border border-cream-200">
-                            <div class="flex items-center gap-2 font-semibold text-cocoa-800 mb-1.5">
-                                <i data-lucide="sparkles" class="w-4 h-4 text-rosebrand-500"></i>
-                                <span>Perawatan (Tidak Perlu Dicuci)</span>
-                            </div>
-                            <p class="text-cocoa-600 text-xs leading-relaxed">
-                                Sepatu <strong>tidak perlu dicuci</strong> saat dikembalikan. Harap jaga kebersihan; kerusakan berat/hilang menjadi tanggung jawab penyewa.
-                            </p>
-                        </div>
+                    <div class="flex flex-col sm:flex-row gap-3">
+                        <button onclick="openTermsPdfModal()" class="flex-1 inline-flex items-center justify-center gap-2 py-3.5 px-5 rounded-xl bg-lilac-700 hover:bg-lilac-800 text-white font-semibold text-sm transition-all shadow-md">
+                            <i data-lucide="eye" class="w-4 h-4"></i>
+                            <span>Buka Penampil PDF Syarat & Ketentuan</span>
+                        </button>
+                        <a id="termsExternalLink" href="#" target="_blank" rel="noopener noreferrer"
+                           class="inline-flex items-center justify-center gap-2 py-3.5 px-5 rounded-xl bg-white border border-lilac-300 hover:bg-lilac-50 text-lilac-800 font-semibold text-sm transition-all">
+                            <i data-lucide="external-link" class="w-4 h-4 text-lilac-500"></i>
+                            <span>Buka di Google Drive</span>
+                        </a>
                     </div>
                 </div>
             </div>
@@ -383,36 +380,79 @@
     </section>
 
     <!-- ==================== FOOTER ==================== -->
-    <footer class="bg-cocoa-800 text-cream-100 py-10">
+    <footer class="bg-lilac-900 text-cream-50 py-10">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-6">
             <div class="text-center md:text-left">
                 <span class="font-serif text-xl font-bold text-white block">Gallery Bunda Sewa Sepatu</span>
-                <p class="text-xs text-cream-200/80 mt-1">Elegan, Nyaman, Higienis & Terpercaya.</p>
+                <p class="text-xs text-lilac-200 mt-1">Jl. Bareng Kulon VI No. 875 • IG: @gallery_bunda81</p>
             </div>
             
-            <div class="flex items-center gap-4">
-                <a href="https://wa.me/6281234567890?text=Halo%20Admin%20Gallery%20Bunda,%20saya%20ingin%20tanya%20katalog%20sewa%20sepatu." target="_blank" rel="noopener noreferrer"
+            <div class="flex flex-wrap items-center justify-center gap-3">
+                <a href="https://instagram.com/gallery_bunda81" target="_blank" rel="noopener noreferrer"
+                   class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-lilac-700 hover:bg-lilac-600 text-white text-xs font-semibold transition-all shadow-md">
+                    <i data-lucide="instagram" class="w-4 h-4"></i>
+                    @gallery_bunda81
+                </a>
+                <a href="https://wa.me/6287753979707?text=Halo%20Admin%20Gallery%20Bunda,%20saya%20ingin%20tanya%20katalog%20sewa%20sepatu." target="_blank" rel="noopener noreferrer"
                    class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-green-600 hover:bg-green-500 text-white text-xs font-semibold transition-all shadow-md">
                     <i data-lucide="message-circle" class="w-4 h-4"></i>
-                    WhatsApp Admin
+                    0877-5397-9707
                 </a>
             </div>
         </div>
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-8 pt-6 border-t border-cocoa-700 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-cream-200/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-8 pt-6 border-t border-lilac-800 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-lilac-300">
             <span>&copy; <span id="currentYear"></span> Gallery Bunda Sewa Sepatu. Hak Cipta Dilindungi.</span>
-            <button onclick="openAdminEntry()" class="text-cream-200/50 hover:text-cream-100 underline-offset-4 hover:underline transition-colors flex items-center gap-1">
+            <button onclick="openAdminEntry()" class="text-lilac-300/70 hover:text-white underline-offset-4 hover:underline transition-colors flex items-center gap-1">
                 <i data-lucide="lock" class="w-3 h-3"></i>
                 <span id="footerAdminText">Admin Login</span>
             </button>
         </div>
     </footer>
 
+    <!-- ==================== MODAL POP-UP PDF GOOGLE DRIVE (SYARAT & KETENTUAN) ==================== -->
+    <div id="termsPdfModal" class="fixed inset-0 z-50 hidden bg-lilac-900/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6">
+        <div class="modal-animate bg-white rounded-3xl max-w-4xl w-full h-[88vh] overflow-hidden shadow-2xl border border-lilac-200 flex flex-col">
+            <div class="flex items-center justify-between px-5 py-3.5 border-b border-lilac-200 bg-lilac-50">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-8 h-8 rounded-lg bg-lilac-600 text-white flex items-center justify-center">
+                        <i data-lucide="file-text" class="w-4 h-4"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-serif text-base font-bold text-lilac-900 leading-tight">Syarat & Ketentuan Sewa</h3>
+                        <p class="text-[11px] text-lilac-600">Penampil Dokumen Google Drive</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2">
+                    <a id="modalTermsDownloadLink" href="#" target="_blank" rel="noopener noreferrer"
+                       class="hidden sm:inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-white border border-lilac-200 text-lilac-700 hover:bg-lilac-100 text-xs font-semibold transition-colors">
+                        <i data-lucide="external-link" class="w-3.5 h-3.5"></i> Buka Tab Baru
+                    </a>
+                    <button onclick="closeTermsPdfModal()" class="p-1.5 rounded-full text-lilac-700 hover:bg-lilac-200 transition-colors" aria-label="Tutup">
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="flex-1 bg-cream-50 relative">
+                <iframe id="termsGdriveIframe" src="" class="w-full h-full border-0" allow="autoplay"></iframe>
+                <div id="termsGdriveNotice" class="hidden absolute inset-0 flex flex-col items-center justify-center p-6 text-center bg-cream-50">
+                    <div class="w-14 h-14 rounded-2xl bg-lilac-100 text-lilac-600 flex items-center justify-center mb-3">
+                        <i data-lucide="file-warning" class="w-7 h-7"></i>
+                    </div>
+                    <h4 class="font-serif text-lg font-bold text-lilac-900 mb-1">Link Google Drive Belum Diatur</h4>
+                    <p class="text-xs sm:text-sm text-lilac-700 max-w-md leading-relaxed">
+                        Silakan masukkan <strong>ID File Google Drive</strong> PDF Syarat & Ketentuan pada variabel <code>SYARAT_GDRIVE_FILE_ID</code> di dalam file <code>index.html</code>. Pastikan akses file disetel ke <em>"Siapa saja yang memiliki link"</em>.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- ==================== MODAL DETAIL PRODUK (Customer View) ==================== -->
-    <div id="productModal" class="fixed inset-0 z-50 hidden bg-cocoa-800/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
-        <div class="modal-animate bg-white rounded-3xl max-w-3xl w-full overflow-hidden shadow-2xl border border-cream-200 my-auto max-h-[92vh] flex flex-col">
-            <div class="flex items-center justify-between px-5 py-3.5 border-b border-cream-200 bg-cream-50">
-                <span id="modalCategoryBadge" class="text-xs font-semibold text-rosebrand-600 bg-rosebrand-100 px-3 py-1 rounded-full">Kategori</span>
-                <button onclick="closeProductModal()" class="p-1.5 rounded-full text-cocoa-600 hover:bg-cream-200 transition-colors" aria-label="Tutup">
+    <div id="productModal" class="fixed inset-0 z-50 hidden bg-lilac-900/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
+        <div class="modal-animate bg-white rounded-3xl max-w-3xl w-full overflow-hidden shadow-2xl border border-lilac-200 my-auto max-h-[92vh] flex flex-col">
+            <div class="flex items-center justify-between px-5 py-3.5 border-b border-lilac-200 bg-lilac-50">
+                <span id="modalCategoryBadge" class="text-xs font-semibold text-lilac-700 bg-lilac-200/70 px-3 py-1 rounded-full">Kategori</span>
+                <button onclick="closeProductModal()" class="p-1.5 rounded-full text-lilac-700 hover:bg-lilac-200 transition-colors" aria-label="Tutup">
                     <i data-lucide="x" class="w-5 h-5"></i>
                 </button>
             </div>
@@ -420,15 +460,15 @@
             <div class="overflow-y-auto p-5 sm:p-6">
                 <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
                     <div class="md:col-span-5">
-                        <div class="aspect-square rounded-2xl overflow-hidden bg-cream-100 border border-cream-200">
+                        <div class="aspect-square rounded-2xl overflow-hidden bg-lilac-50 border border-lilac-200">
                             <img id="modalImage" src="" alt="Foto Sepatu" class="w-full h-full object-cover">
                         </div>
                     </div>
 
                     <div class="md:col-span-7 flex flex-col justify-between">
                         <div>
-                            <h3 id="modalTitle" class="font-serif text-xl sm:text-2xl font-bold text-cocoa-800">Nama Sepatu</h3>
-                            <p id="modalPrice" class="text-xl sm:text-2xl font-bold text-rosebrand-600 mt-1">Rp 50.000 <span class="text-xs font-normal text-cocoa-500">/ 3 hari</span></p>
+                            <h3 id="modalTitle" class="font-serif text-xl sm:text-2xl font-bold text-lilac-900">Nama Sepatu</h3>
+                            <p id="modalPrice" class="text-xl sm:text-2xl font-bold text-lilac-600 mt-1">Rp 50.000 <span class="text-xs font-normal text-lilac-500">/ hari</span></p>
                             
                             <div class="mt-3 flex items-center gap-2">
                                 <span id="modalStatusBadge" class="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-1 rounded-full bg-green-100 text-green-700">
@@ -436,23 +476,23 @@
                                 </span>
                             </div>
 
-                            <p id="modalDesc" class="text-sm text-cocoa-600 mt-4 leading-relaxed">
+                            <p id="modalDesc" class="text-sm text-lilac-800/80 mt-4 leading-relaxed">
                                 Deskripsi sepatu...
                             </p>
 
                             <div class="mt-5">
                                 <div class="flex items-center justify-between mb-2">
-                                    <span class="text-xs font-bold uppercase tracking-wider text-cocoa-800">Pilih Ukuran & Insole (CM)</span>
-                                    <span class="text-[11px] text-rosebrand-600 font-medium">*Wajib pilih 1 ukuran</span>
+                                    <span class="text-xs font-bold uppercase tracking-wider text-lilac-900">Pilih Ukuran & Insole (CM)</span>
+                                    <span class="text-[11px] text-lilac-600 font-medium">*Wajib pilih 1 ukuran</span>
                                 </div>
                                 <div id="modalSizesContainer" class="flex flex-wrap gap-2"></div>
-                                <p id="selectedSizeInfo" class="text-xs text-cocoa-500 mt-2 bg-cream-50 px-3 py-2 rounded-lg border border-cream-200 hidden">
-                                    Ukuran terpilih: <strong id="selectedSizeText" class="text-cocoa-800">-</strong>
+                                <p id="selectedSizeInfo" class="text-xs text-lilac-700 mt-2 bg-lilac-50 px-3 py-2 rounded-lg border border-lilac-200 hidden">
+                                    Ukuran terpilih: <strong id="selectedSizeText" class="text-lilac-900">-</strong>
                                 </p>
                             </div>
                         </div>
 
-                        <div class="mt-6 pt-4 border-t border-cream-200 flex flex-col gap-2.5">
+                        <div class="mt-6 pt-4 border-t border-lilac-100 flex flex-col gap-2.5">
                             <a id="btnAskWA" href="#" target="_blank" rel="noopener noreferrer" onclick="return validateSizeBeforeWA(event)"
                                class="w-full inline-flex items-center justify-center gap-2 py-3.5 px-5 rounded-xl bg-green-600 hover:bg-green-700 text-white font-semibold text-sm transition-all shadow-md">
                                 <i data-lucide="message-circle" class="w-5 h-5"></i>
@@ -469,46 +509,46 @@
     </div>
 
     <!-- ==================== MODAL LOGIN ADMIN ==================== -->
-    <div id="adminLoginModal" class="fixed inset-0 z-50 hidden bg-cocoa-800/70 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="modal-animate bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl border border-cream-200">
+    <div id="adminLoginModal" class="fixed inset-0 z-50 hidden bg-lilac-900/70 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="modal-animate bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl border border-lilac-200">
             <div class="flex items-center justify-between mb-5">
                 <div class="flex items-center gap-2.5">
-                    <div class="w-9 h-9 rounded-full bg-cocoa-800 text-white flex items-center justify-center">
+                    <div class="w-9 h-9 rounded-full bg-lilac-800 text-white flex items-center justify-center">
                         <i data-lucide="shield-check" class="w-4 h-4"></i>
                     </div>
                     <div>
-                        <h3 class="font-serif text-lg font-bold text-cocoa-800 leading-tight">Login Admin</h3>
-                        <p class="text-[11px] text-cocoa-500">Khusus Pengelola Gallery Bunda</p>
+                        <h3 class="font-serif text-lg font-bold text-lilac-900 leading-tight">Login Admin</h3>
+                        <p class="text-[11px] text-lilac-600">Khusus Pengelola Gallery Bunda</p>
                     </div>
                 </div>
-                <button onclick="closeAdminLoginModal()" class="p-1.5 rounded-full text-cocoa-500 hover:bg-cream-100">
+                <button onclick="closeAdminLoginModal()" class="p-1.5 rounded-full text-lilac-600 hover:bg-lilac-100">
                     <i data-lucide="x" class="w-5 h-5"></i>
                 </button>
             </div>
 
             <form id="adminLoginForm" onsubmit="handleEmailLogin(event)" class="space-y-4">
                 <div>
-                    <label class="block text-xs font-semibold text-cocoa-700 mb-1">Email Admin</label>
+                    <label class="block text-xs font-semibold text-lilac-800 mb-1">Email Admin</label>
                     <input type="email" id="loginEmail" required placeholder="admin@gallerybunda.com"
-                           class="w-full px-3.5 py-2.5 rounded-xl bg-cream-50 border border-cream-200 text-sm focus:outline-none focus:ring-2 focus:ring-rosebrand-400">
+                           class="w-full px-3.5 py-2.5 rounded-xl bg-cream-50 border border-lilac-200 text-sm focus:outline-none focus:ring-2 focus:ring-lilac-400">
                 </div>
                 <div>
-                    <label class="block text-xs font-semibold text-cocoa-700 mb-1">Password</label>
+                    <label class="block text-xs font-semibold text-lilac-800 mb-1">Password</label>
                     <input type="password" id="loginPassword" required placeholder="••••••••"
-                           class="w-full px-3.5 py-2.5 rounded-xl bg-cream-50 border border-cream-200 text-sm focus:outline-none focus:ring-2 focus:ring-rosebrand-400">
+                           class="w-full px-3.5 py-2.5 rounded-xl bg-cream-50 border border-lilac-200 text-sm focus:outline-none focus:ring-2 focus:ring-lilac-400">
                 </div>
                 <p id="loginErrorMsg" class="hidden text-xs text-red-600 bg-red-50 border border-red-200 px-3 py-2 rounded-lg"></p>
-                <button type="submit" id="btnLoginSubmit" class="w-full py-2.5 rounded-xl bg-cocoa-800 hover:bg-cocoa-700 text-white text-sm font-semibold transition-colors">
+                <button type="submit" id="btnLoginSubmit" class="w-full py-2.5 rounded-xl bg-lilac-700 hover:bg-lilac-800 text-white text-sm font-semibold transition-colors">
                     Masuk ke Dashboard
                 </button>
             </form>
 
             <div class="relative my-5">
-                <div class="absolute inset-0 flex items-center"><div class="w-full border-t border-cream-200"></div></div>
-                <div class="relative flex justify-center text-xs"><span class="bg-white px-2 text-cocoa-500">atau</span></div>
+                <div class="absolute inset-0 flex items-center"><div class="w-full border-t border-lilac-200"></div></div>
+                <div class="relative flex justify-center text-xs"><span class="bg-white px-2 text-lilac-500">atau</span></div>
             </div>
 
-            <button onclick="handleGoogleLogin()" class="w-full inline-flex items-center justify-center gap-2 py-2.5 rounded-xl bg-white border border-cream-300 hover:bg-cream-50 text-cocoa-800 text-sm font-semibold transition-colors">
+            <button onclick="handleGoogleLogin()" class="w-full inline-flex items-center justify-center gap-2 py-2.5 rounded-xl bg-white border border-lilac-300 hover:bg-lilac-50 text-lilac-900 text-sm font-semibold transition-colors">
                 <svg class="w-4 h-4" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
                 Masuk dengan Google
             </button>
@@ -516,35 +556,34 @@
     </div>
 
     <!-- ==================== MODAL DASHBOARD ADMIN (CRUD Firestore) ==================== -->
-    <div id="adminDashboardModal" class="fixed inset-0 z-50 hidden bg-cocoa-800/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
-        <div class="modal-animate bg-white rounded-3xl max-w-4xl w-full overflow-hidden shadow-2xl border border-cream-200 my-auto max-h-[92vh] flex flex-col">
-            <div class="flex items-center justify-between px-5 py-4 border-b border-cream-200 bg-cocoa-800 text-white">
+    <div id="adminDashboardModal" class="fixed inset-0 z-50 hidden bg-lilac-900/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
+        <div class="modal-animate bg-white rounded-3xl max-w-4xl w-full overflow-hidden shadow-2xl border border-lilac-200 my-auto max-h-[92vh] flex flex-col">
+            <div class="flex items-center justify-between px-5 py-4 border-b border-lilac-200 bg-lilac-900 text-white">
                 <div class="flex items-center gap-3">
                     <h3 class="font-serif text-lg font-bold">Dashboard Admin Katalog</h3>
-                    <div class="flex bg-cocoa-700 p-0.5 rounded-lg text-xs">
-                        <button id="tabCreateBtn" onclick="switchAdminTab('create')" class="px-3 py-1 rounded-md bg-rosebrand-500 text-white font-semibold">Tambah / Edit</button>
-                        <button id="tabListBtn" onclick="switchAdminTab('list')" class="px-3 py-1 rounded-md text-cream-200 hover:text-white font-semibold">Daftar Sepatu</button>
+                    <div class="flex bg-lilac-800 p-0.5 rounded-lg text-xs">
+                        <button id="tabCreateBtn" onclick="switchAdminTab('create')" class="px-3 py-1 rounded-md bg-lilac-500 text-white font-semibold">Tambah / Edit</button>
+                        <button id="tabListBtn" onclick="switchAdminTab('list')" class="px-3 py-1 rounded-md text-lilac-200 hover:text-white font-semibold">Daftar Sepatu</button>
                     </div>
                 </div>
-                <button onclick="closeAdminDashboard()" class="p-1.5 rounded-full text-cream-200 hover:bg-cocoa-700">
+                <button onclick="closeAdminDashboard()" class="p-1.5 rounded-full text-lilac-200 hover:bg-lilac-800">
                     <i data-lucide="x" class="w-5 h-5"></i>
                 </button>
             </div>
 
             <div class="overflow-y-auto p-5 sm:p-6">
-                <!-- TAB 1: FORM TAMBAH / EDIT -->
                 <form id="shoeForm" onsubmit="saveShoe(event)" class="space-y-4">
                     <input type="hidden" id="editShoeId" value="">
                     
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                         <div>
-                            <label class="block text-xs font-semibold text-cocoa-700 mb-1">Nama Sepatu *</label>
+                            <label class="block text-xs font-semibold text-lilac-800 mb-1">Nama Sepatu *</label>
                             <input type="text" id="shoeName" required placeholder="Contoh: Heels Champagne Satin"
-                                   class="w-full px-3.5 py-2.5 rounded-xl bg-cream-50 border border-cream-200 text-sm focus:outline-none focus:ring-2 focus:ring-rosebrand-400">
+                                   class="w-full px-3.5 py-2.5 rounded-xl bg-cream-50 border border-lilac-200 text-sm focus:outline-none focus:ring-2 focus:ring-lilac-400">
                         </div>
                         <div>
-                            <label class="block text-xs font-semibold text-cocoa-700 mb-1">Kategori *</label>
-                            <select id="shoeCategory" required class="w-full px-3.5 py-2.5 rounded-xl bg-cream-50 border border-cream-200 text-sm focus:outline-none focus:ring-2 focus:ring-rosebrand-400">
+                            <label class="block text-xs font-semibold text-lilac-800 mb-1">Kategori *</label>
+                            <select id="shoeCategory" required class="w-full px-3.5 py-2.5 rounded-xl bg-cream-50 border border-lilac-200 text-sm focus:outline-none focus:ring-2 focus:ring-lilac-400">
                                 <option value="Heels">Heels</option>
                                 <option value="Sepatu Pesta">Sepatu Pesta</option>
                                 <option value="Pantofel">Pantofel</option>
@@ -553,13 +592,13 @@
                             </select>
                         </div>
                         <div>
-                            <label class="block text-xs font-semibold text-cocoa-700 mb-1">Harga Sewa / 3 Hari (Rp) *</label>
-                            <input type="number" id="shoePrice" required min="1000" placeholder="Contoh: 55000"
-                                   class="w-full px-3.5 py-2.5 rounded-xl bg-cream-50 border border-cream-200 text-sm focus:outline-none focus:ring-2 focus:ring-rosebrand-400">
+                            <label class="block text-xs font-semibold text-lilac-800 mb-1">Harga Sewa / Hari (Rp) *</label>
+                            <input type="number" id="shoePrice" required min="1000" placeholder="Contoh: 25000"
+                                   class="w-full px-3.5 py-2.5 rounded-xl bg-cream-50 border border-lilac-200 text-sm focus:outline-none focus:ring-2 focus:ring-lilac-400">
                         </div>
                         <div>
-                            <label class="block text-xs font-semibold text-cocoa-700 mb-1">Status Ketersediaan</label>
-                            <select id="shoeStatus" class="w-full px-3.5 py-2.5 rounded-xl bg-cream-50 border border-cream-200 text-sm focus:outline-none focus:ring-2 focus:ring-rosebrand-400">
+                            <label class="block text-xs font-semibold text-lilac-800 mb-1">Status Ketersediaan</label>
+                            <select id="shoeStatus" class="w-full px-3.5 py-2.5 rounded-xl bg-cream-50 border border-lilac-200 text-sm focus:outline-none focus:ring-2 focus:ring-lilac-400">
                                 <option value="Tersedia">Tersedia</option>
                                 <option value="Disewa">Sedang Disewa</option>
                             </select>
@@ -567,46 +606,43 @@
                     </div>
 
                     <div>
-                        <label class="block text-xs font-semibold text-cocoa-700 mb-1">Deskripsi Singkat</label>
+                        <label class="block text-xs font-semibold text-lilac-800 mb-1">Deskripsi Singkat</label>
                         <textarea id="shoeDesc" rows="2" placeholder="Contoh: Tinggi hak 5cm, empuk, cocok untuk kondangan atau wisuda."
-                                  class="w-full px-3.5 py-2.5 rounded-xl bg-cream-50 border border-cream-200 text-sm focus:outline-none focus:ring-2 focus:ring-rosebrand-400"></textarea>
+                                  class="w-full px-3.5 py-2.5 rounded-xl bg-cream-50 border border-lilac-200 text-sm focus:outline-none focus:ring-2 focus:ring-lilac-400"></textarea>
                     </div>
 
-                    <!-- Upload Foto / URL -->
-                    <div class="bg-cream-50 p-4 rounded-xl border border-cream-200 space-y-3">
-                        <label class="block text-xs font-semibold text-cocoa-800">Foto Sepatu (Upload File atau Tempel Link URL)</label>
+                    <div class="bg-lilac-50/70 p-4 rounded-xl border border-lilac-200 space-y-3">
+                        <label class="block text-xs font-semibold text-lilac-900">Foto Sepatu (Upload File atau Tempel Link URL)</label>
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                             <input type="file" id="shoeImageFile" accept="image/*" onchange="previewUploadedImage(event)"
-                                   class="text-xs text-cocoa-600 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-rosebrand-500 file:text-white hover:file:bg-rosebrand-600">
+                                   class="text-xs text-lilac-700 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-lilac-600 file:text-white hover:file:bg-lilac-700">
                             <input type="url" id="shoeImageUrl" placeholder="Atau tempel URL foto https://..." oninput="previewUrlImage(event)"
-                                   class="w-full px-3 py-2 rounded-lg bg-white border border-cream-200 text-xs focus:outline-none focus:ring-2 focus:ring-rosebrand-400">
+                                   class="w-full px-3 py-2 rounded-lg bg-white border border-lilac-200 text-xs focus:outline-none focus:ring-2 focus:ring-lilac-400">
                         </div>
                         <div id="imagePreviewWrap" class="hidden flex items-center gap-3 pt-2">
-                            <img id="imagePreview" src="" alt="Preview" class="w-16 h-16 rounded-lg object-cover border border-cream-300">
-                            <span class="text-xs text-cocoa-500">Preview foto siap disimpan</span>
+                            <img id="imagePreview" src="" alt="Preview" class="w-16 h-16 rounded-lg object-cover border border-lilac-300">
+                            <span class="text-xs text-lilac-600">Preview foto siap disimpan</span>
                         </div>
                     </div>
 
-                    <!-- Ukuran & Insole CM Dinamis -->
-                    <div class="bg-cream-50 p-4 rounded-xl border border-cream-200">
+                    <div class="bg-lilac-50/70 p-4 rounded-xl border border-lilac-200">
                         <div class="flex items-center justify-between mb-2">
-                            <label class="text-xs font-semibold text-cocoa-800">Daftar Ukuran & Panjang Insole (CM)</label>
-                            <button type="button" onclick="addSizeRow()" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-cocoa-800 text-white text-[11px] font-semibold hover:bg-cocoa-700">
+                            <label class="text-xs font-semibold text-lilac-900">Daftar Ukuran & Panjang Insole (CM)</label>
+                            <button type="button" onclick="addSizeRow()" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-lilac-700 text-white text-[11px] font-semibold hover:bg-lilac-800">
                                 <i data-lucide="plus" class="w-3 h-3"></i> Tambah Ukuran
                             </button>
                         </div>
                         <div id="sizeRowsContainer" class="space-y-2"></div>
                     </div>
 
-                    <div class="flex items-center justify-end gap-2 pt-3 border-t border-cream-200">
-                        <button type="button" onclick="resetShoeForm()" class="px-4 py-2.5 rounded-xl bg-cream-100 hover:bg-cream-200 text-cocoa-700 text-xs font-semibold">Reset</button>
-                        <button type="submit" id="btnSaveShoe" class="px-6 py-2.5 rounded-xl bg-rosebrand-500 hover:bg-rosebrand-600 text-white text-xs font-semibold shadow-sm">
+                    <div class="flex items-center justify-end gap-2 pt-3 border-t border-lilac-200">
+                        <button type="button" onclick="resetShoeForm()" class="px-4 py-2.5 rounded-xl bg-lilac-100 hover:bg-lilac-200 text-lilac-800 text-xs font-semibold">Reset</button>
+                        <button type="submit" id="btnSaveShoe" class="px-6 py-2.5 rounded-xl bg-lilac-600 hover:bg-lilac-700 text-white text-xs font-semibold shadow-sm">
                             Simpan ke Katalog
                         </button>
                     </div>
                 </form>
 
-                <!-- TAB 2: DAFTAR SEPATU ADMIN -->
                 <div id="adminListSection" class="hidden space-y-3">
                     <div id="adminCatalogList" class="space-y-2.5"></div>
                 </div>
@@ -625,8 +661,13 @@
             getFirestore, collection, onSnapshot, addDoc, updateDoc, deleteDoc, doc, serverTimestamp 
         } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-        // Nomor WhatsApp Admin (Format internasional tanpa + dan tanpa spasi)
+        // Nomor WhatsApp Admin Gallery Bunda
         const ADMIN_WA_NUMBER = "6287753979707";
+
+        // 👉 GANTI DENGAN ID FILE PDF GOOGLE DRIVE KAMU
+        // Contoh: dari link https://drive.google.com/file/d/1ABCxyz123456/view?usp=sharing
+        // maka ID-nya adalah: 1ABCxyz123456
+        const SYARAT_GDRIVE_FILE_ID = "GANTI_DENGAN_FILE_ID_GDRIVE";
 
         // Konfigurasi Firebase proyek: galery-bunda
         const firebaseConfig = {
@@ -645,20 +686,18 @@
         const googleProvider = new GoogleAuthProvider();
         const shoesColRef = collection(db, "shoes");
 
-        // State Aplikasi
         let allShoes = [];
         let currentUser = null;
         let selectedProduct = null;
         let selectedSizeObj = null;
         let uploadedBase64Image = "";
 
-        // Contoh data awal jika Firestore masih kosong
         const fallbackShoes = [
             {
                 id: "sample-1",
                 name: "Heels Champagne Satin",
                 category: "Heels",
-                price: 55000,
+                price: 25000,
                 status: "Tersedia",
                 description: "Heels elegan tinggi 5cm dengan bantalan empuk, cocok untuk pesta, lamaran, maupun wisuda.",
                 image: "https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=600&q=80",
@@ -673,7 +712,7 @@
                 id: "sample-2",
                 name: "Pantofel Glossy Classic",
                 category: "Pantofel",
-                price: 45000,
+                price: 20000,
                 status: "Tersedia",
                 description: "Pantofel hitam mengkilap bergaya klasik untuk acara formal, kantor, dan wisuda.",
                 image: "https://images.unsplash.com/photo-1614252235316-8c857d38b5f4?auto=format&fit=crop&w=600&q=80",
@@ -686,12 +725,39 @@
             }
         ];
 
-        // Inisialisasi Tahun & Ikon
+        // Inisialisasi Tahun, Link WA & Link Google Drive
         document.getElementById("currentYear").textContent = new Date().getFullYear();
+        document.getElementById("headerWaLink").href = `https://wa.me/${ADMIN_WA_NUMBER}?text=${encodeURIComponent("Halo Admin Gallery Bunda, saya ingin tanya katalog sewa sepatu.")}`;
+        
+        const hasGdriveId = SYARAT_GDRIVE_FILE_ID && SYARAT_GDRIVE_FILE_ID !== "GANTI_DENGAN_FILE_ID_GDRIVE";
+        const gdriveViewUrl = hasGdriveId ? `https://drive.google.com/file/d/${SYARAT_GDRIVE_FILE_ID}/view` : "#";
+        const gdrivePreviewUrl = hasGdriveId ? `https://drive.google.com/file/d/${SYARAT_GDRIVE_FILE_ID}/preview` : "";
+        document.getElementById("termsExternalLink").href = gdriveViewUrl;
+        document.getElementById("modalTermsDownloadLink").href = gdriveViewUrl;
         lucide.createIcons();
 
-        // Update link WA Header dengan nomor konstanta
-        document.getElementById("headerWaLink").href = `https://wa.me/${ADMIN_WA_NUMBER}?text=${encodeURIComponent("Halo Admin Gallery Bunda, saya ingin tanya katalog sewa sepatu.")}`;
+        // Fungsi Pop-up PDF Google Drive
+        window.openTermsPdfModal = () => {
+            const modal = document.getElementById("termsPdfModal");
+            const iframe = document.getElementById("termsGdriveIframe");
+            const notice = document.getElementById("termsGdriveNotice");
+
+            if (hasGdriveId) {
+                iframe.src = gdrivePreviewUrl;
+                notice.classList.add("hidden");
+            } else {
+                iframe.src = "";
+                notice.classList.remove("hidden");
+            }
+            modal.classList.remove("hidden");
+            document.body.classList.add("overflow-hidden");
+            lucide.createIcons();
+        };
+
+        window.closeTermsPdfModal = () => {
+            document.getElementById("termsPdfModal").classList.add("hidden");
+            document.body.classList.remove("overflow-hidden");
+        };
 
         // Monitor Status Login Admin
         onAuthStateChanged(auth, (user) => {
@@ -713,19 +779,13 @@
             lucide.createIcons();
         });
 
-        // Cek URL hash #admin
         if (window.location.hash === "#admin") {
             setTimeout(() => window.openAdminEntry(), 400);
         }
 
-        // Listener Real-time Firestore
         onSnapshot(shoesColRef, (snapshot) => {
             document.getElementById("syncIndicator").classList.remove("hidden");
-            if (snapshot.empty) {
-                allShoes = [...fallbackShoes];
-            } else {
-                allShoes = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
-            }
+            allShoes = snapshot.empty ? [...fallbackShoes] : snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
             window.applyFilters();
             if (currentUser) renderAdminList();
         }, (err) => {
@@ -734,7 +794,6 @@
             window.applyFilters();
         });
 
-        // ==================== FUNGSI TAMPILAN CUSTOMER ====================
         function formatRupiah(num) {
             return "Rp " + Number(num || 0).toLocaleString("id-ID");
         }
@@ -742,9 +801,7 @@
         function renderCatalog(list) {
             const grid = document.getElementById("catalogGrid");
             const emptyState = document.getElementById("emptyState");
-            const countEl = document.getElementById("catalogCount");
-
-            countEl.textContent = `${list.length} Koleksi`;
+            document.getElementById("catalogCount").textContent = `${list.length} Koleksi`;
 
             if (list.length === 0) {
                 grid.innerHTML = "";
@@ -755,31 +812,31 @@
 
             grid.innerHTML = list.map(shoe => {
                 const sizesPreview = (shoe.sizes || []).slice(0, 4).map(s => 
-                    `<span class="px-1.5 py-0.5 rounded bg-cream-100 text-cocoa-700 text-[10px] font-medium">${s.size}</span>`
+                    `<span class="px-1.5 py-0.5 rounded bg-lilac-50 text-lilac-800 text-[10px] font-medium border border-lilac-200/60">${s.size}</span>`
                 ).join("");
-                const moreCount = (shoe.sizes || []).length > 4 ? `<span class="text-[10px] text-cocoa-500">+${shoe.sizes.length - 4}</span>` : "";
+                const moreCount = (shoe.sizes || []).length > 4 ? `<span class="text-[10px] text-lilac-500">+${shoe.sizes.length - 4}</span>` : "";
                 const statusBadge = shoe.status === "Disewa"
                     ? `<span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px] font-semibold shadow-sm">Disewa</span>`
                     : `<span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-full bg-green-100 text-green-700 text-[10px] font-semibold shadow-sm">Tersedia</span>`;
 
                 return `
-                    <div onclick="openProductModal('${shoe.id}')" class="group cursor-pointer bg-white rounded-2xl overflow-hidden border border-cream-200 hover:border-rosebrand-400 shadow-sm hover:shadow-md transition-all flex flex-col">
-                        <div class="relative aspect-square bg-cream-100 overflow-hidden">
-                            <img src="${shoe.image || 'https://placehold.co/400x400/F6E8E8/543D30?text=Gallery+Bunda'}" 
+                    <div onclick="openProductModal('${shoe.id}')" class="group cursor-pointer bg-white rounded-2xl overflow-hidden border border-lilac-200/80 hover:border-lilac-400 shadow-sm hover:shadow-md transition-all flex flex-col">
+                        <div class="relative aspect-square bg-lilac-50 overflow-hidden">
+                            <img src="${shoe.image || 'https://placehold.co/400x400/F0E9F8/3D2658?text=Gallery+Bunda'}" 
                                  alt="${shoe.name}" loading="lazy"
-                                 onerror="this.src='https://placehold.co/400x400/F6E8E8/543D30?text=Foto+Sepatu'"
+                                 onerror="this.src='https://placehold.co/400x400/F0E9F8/3D2658?text=Foto+Sepatu'"
                                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                             ${statusBadge}
-                            <span class="absolute top-2.5 right-2.5 px-2 py-0.5 rounded-full bg-white/90 backdrop-blur-sm text-cocoa-700 text-[10px] font-semibold">${shoe.category}</span>
+                            <span class="absolute top-2.5 right-2.5 px-2 py-0.5 rounded-full bg-white/90 backdrop-blur-sm text-lilac-800 text-[10px] font-semibold">${shoe.category}</span>
                         </div>
                         <div class="p-3 sm:p-4 flex flex-col flex-1 justify-between">
                             <div>
-                                <h3 class="font-semibold text-cocoa-800 text-xs sm:text-sm line-clamp-2 group-hover:text-rosebrand-600 transition-colors">${shoe.name}</h3>
-                                <p class="text-rosebrand-600 font-bold text-sm sm:text-base mt-1">${formatRupiah(shoe.price)} <span class="text-[10px] font-normal text-cocoa-500">/ 3 hari</span></p>
+                                <h3 class="font-semibold text-lilac-900 text-xs sm:text-sm line-clamp-2 group-hover:text-lilac-600 transition-colors">${shoe.name}</h3>
+                                <p class="text-lilac-600 font-bold text-sm sm:text-base mt-1">${formatRupiah(shoe.price)} <span class="text-[10px] font-normal text-lilac-500">/ hari</span></p>
                             </div>
-                            <div class="mt-2.5 pt-2.5 border-t border-cream-100 flex items-center justify-between gap-1">
+                            <div class="mt-2.5 pt-2.5 border-t border-lilac-100 flex items-center justify-between gap-1">
                                 <div class="flex flex-wrap items-center gap-1">${sizesPreview}${moreCount}</div>
-                                <span class="text-[10px] font-semibold text-rosebrand-600 shrink-0">Detail →</span>
+                                <span class="text-[10px] font-semibold text-lilac-600 shrink-0">Detail →</span>
                             </div>
                         </div>
                     </div>
@@ -798,18 +855,15 @@
                 const matchSize = size === "Semua" || (shoe.sizes || []).some(s => String(s.size) === String(size));
                 return matchSearch && matchCat && matchSize;
             });
-
             renderCatalog(filtered);
         };
 
         window.selectCategoryPill = (cat) => {
             document.getElementById("categoryFilter").value = cat;
             document.querySelectorAll(".cat-pill").forEach(btn => {
-                if (btn.dataset.cat === cat) {
-                    btn.className = "cat-pill px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap bg-cocoa-800 text-white transition-all";
-                } else {
-                    btn.className = "cat-pill px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap bg-cream-100 text-cocoa-700 hover:bg-cream-200 transition-all";
-                }
+                btn.className = btn.dataset.cat === cat
+                    ? "cat-pill px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap bg-lilac-700 text-white transition-all"
+                    : "cat-pill px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap bg-lilac-50 text-lilac-800 hover:bg-lilac-100 transition-all";
             });
             window.applyFilters();
         };
@@ -824,7 +878,6 @@
             document.getElementById("mobileMenu").classList.toggle("hidden");
         };
 
-        // ==================== MODAL DETAIL PRODUK & WHATSAPP ====================
         window.openProductModal = (id) => {
             const shoe = allShoes.find(s => s.id === id);
             if (!shoe) return;
@@ -832,9 +885,9 @@
             selectedSizeObj = null;
 
             document.getElementById("modalCategoryBadge").textContent = shoe.category;
-            document.getElementById("modalImage").src = shoe.image || "https://placehold.co/600x600/F6E8E8/543D30?text=Gallery+Bunda";
+            document.getElementById("modalImage").src = shoe.image || "https://placehold.co/600x600/F0E9F8/3D2658?text=Gallery+Bunda";
             document.getElementById("modalTitle").textContent = shoe.name;
-            document.getElementById("modalPrice").innerHTML = `${formatRupiah(shoe.price)} <span class="text-xs font-normal text-cocoa-500">/ 3 hari</span>`;
+            document.getElementById("modalPrice").innerHTML = `${formatRupiah(shoe.price)} <span class="text-xs font-normal text-lilac-500">/ hari</span>`;
             document.getElementById("modalDesc").textContent = shoe.description || "Koleksi sepatu bersih, nyaman, dan siap pakai dari Gallery Bunda.";
 
             const statusBadge = document.getElementById("modalStatusBadge");
@@ -846,12 +899,11 @@
                 statusBadge.innerHTML = `<i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i> Tersedia`;
             }
 
-            const sizesContainer = document.getElementById("modalSizesContainer");
-            sizesContainer.innerHTML = (shoe.sizes || []).map((s, idx) => `
+            document.getElementById("modalSizesContainer").innerHTML = (shoe.sizes || []).map((s, idx) => `
                 <button type="button" onclick="selectProductSize(${idx})" id="sizeBtn-${idx}"
-                        class="size-option-btn px-3.5 py-2 rounded-xl border border-cream-300 bg-white hover:border-rosebrand-400 text-left transition-all">
-                    <span class="block text-sm font-bold text-cocoa-800">Size ${s.size}</span>
-                    <span class="block text-[10px] text-cocoa-500">Insole ${s.cm} cm</span>
+                        class="size-option-btn px-3.5 py-2 rounded-xl border border-lilac-200 bg-white hover:border-lilac-400 text-left transition-all">
+                    <span class="block text-sm font-bold text-lilac-900">Size ${s.size}</span>
+                    <span class="block text-[10px] text-lilac-600">Insole ${s.cm} cm</span>
                 </button>
             `).join("");
 
@@ -872,18 +924,16 @@
             selectedSizeObj = selectedProduct.sizes[idx];
 
             document.querySelectorAll(".size-option-btn").forEach((btn, i) => {
-                if (i === idx) {
-                    btn.className = "size-option-btn px-3.5 py-2 rounded-xl border-2 border-rosebrand-500 bg-rosebrand-100/50 text-left transition-all";
-                } else {
-                    btn.className = "size-option-btn px-3.5 py-2 rounded-xl border border-cream-300 bg-white hover:border-rosebrand-400 text-left transition-all";
-                }
+                btn.className = i === idx
+                    ? "size-option-btn px-3.5 py-2 rounded-xl border-2 border-lilac-500 bg-lilac-100/70 text-left transition-all"
+                    : "size-option-btn px-3.5 py-2 rounded-xl border border-lilac-200 bg-white hover:border-lilac-400 text-left transition-all";
             });
 
             document.getElementById("selectedSizeText").textContent = `Size ${selectedSizeObj.size} (${selectedSizeObj.cm} cm)`;
             document.getElementById("selectedSizeInfo").classList.remove("hidden");
             document.getElementById("sizeErrorMsg").classList.add("hidden");
 
-            const msg = `Halo Admin Gallery Bunda, saya mau tanya ketersediaan sewa sepatu:\n\n• Model: *${selectedProduct.name}*\n• Ukuran: *Size ${selectedSizeObj.size} (Insole ${selectedSizeObj.cm} cm)*\n• Harga: ${formatRupiah(selectedProduct.price)} / 3 hari\n\nApakah masih tersedia untuk tanggal acara saya? Terima kasih!`;
+            const msg = `Halo Admin Gallery Bunda, saya mau tanya ketersediaan sewa sepatu:\n\n• Model: *${selectedProduct.name}*\n• Ukuran: *Size ${selectedSizeObj.size} (Insole ${selectedSizeObj.cm} cm)*\n• Harga: ${formatRupiah(selectedProduct.price)} / hari\n\nApakah masih tersedia untuk tanggal acara saya? Terima kasih!`;
             document.getElementById("btnAskWA").href = `https://wa.me/${ADMIN_WA_NUMBER}?text=${encodeURIComponent(msg)}`;
         };
 
@@ -896,19 +946,15 @@
             return true;
         };
 
-        // ==================== ADMIN AUTH ====================
+        // ==================== ADMIN AUTH & CRUD ====================
         window.openAdminEntry = () => {
-            if (currentUser) {
-                window.openAdminDashboard("list");
-            } else {
+            if (currentUser) window.openAdminDashboard("list");
+            else {
                 document.getElementById("loginErrorMsg").classList.add("hidden");
                 document.getElementById("adminLoginModal").classList.remove("hidden");
             }
         };
-
-        window.closeAdminLoginModal = () => {
-            document.getElementById("adminLoginModal").classList.add("hidden");
-        };
+        window.closeAdminLoginModal = () => document.getElementById("adminLoginModal").classList.add("hidden");
 
         window.handleEmailLogin = async (e) => {
             e.preventDefault();
@@ -916,11 +962,8 @@
             const pass = document.getElementById("loginPassword").value;
             const errEl = document.getElementById("loginErrorMsg");
             const btn = document.getElementById("btnLoginSubmit");
-
             errEl.classList.add("hidden");
-            btn.disabled = true;
-            btn.textContent = "Memeriksa...";
-
+            btn.disabled = true; btn.textContent = "Memeriksa...";
             try {
                 await signInWithEmailAndPassword(auth, email, pass);
                 window.closeAdminLoginModal();
@@ -929,8 +972,7 @@
                 errEl.textContent = "Login gagal: " + (err.message || "Periksa email & password Anda.");
                 errEl.classList.remove("hidden");
             } finally {
-                btn.disabled = false;
-                btn.textContent = "Masuk ke Dashboard";
+                btn.disabled = false; btn.textContent = "Masuk ke Dashboard";
             }
         };
 
@@ -947,42 +989,30 @@
             }
         };
 
-        window.handleAdminLogout = async () => {
-            await signOut(auth);
-            window.closeAdminDashboard();
-        };
+        window.handleAdminLogout = async () => { await signOut(auth); window.closeAdminDashboard(); };
 
-        // ==================== ADMIN DASHBOARD CRUD ====================
         window.openAdminDashboard = (tab = "create") => {
             if (!currentUser) return window.openAdminEntry();
             document.getElementById("adminDashboardModal").classList.remove("hidden");
             window.switchAdminTab(tab);
-            if (document.getElementById("sizeRowsContainer").children.length === 0) {
-                window.addSizeRow("37", "23.5");
-            }
+            if (document.getElementById("sizeRowsContainer").children.length === 0) window.addSizeRow("37", "23.5");
             lucide.createIcons();
         };
-
-        window.closeAdminDashboard = () => {
-            document.getElementById("adminDashboardModal").classList.add("hidden");
-        };
+        window.closeAdminDashboard = () => document.getElementById("adminDashboardModal").classList.add("hidden");
 
         window.switchAdminTab = (tab) => {
             const form = document.getElementById("shoeForm");
             const listSec = document.getElementById("adminListSection");
             const tabCreate = document.getElementById("tabCreateBtn");
             const tabList = document.getElementById("tabListBtn");
-
             if (tab === "create") {
-                form.classList.remove("hidden");
-                listSec.classList.add("hidden");
-                tabCreate.className = "px-3 py-1 rounded-md bg-rosebrand-500 text-white font-semibold";
-                tabList.className = "px-3 py-1 rounded-md text-cream-200 hover:text-white font-semibold";
+                form.classList.remove("hidden"); listSec.classList.add("hidden");
+                tabCreate.className = "px-3 py-1 rounded-md bg-lilac-500 text-white font-semibold";
+                tabList.className = "px-3 py-1 rounded-md text-lilac-200 hover:text-white font-semibold";
             } else {
-                form.classList.add("hidden");
-                listSec.classList.remove("hidden");
-                tabList.className = "px-3 py-1 rounded-md bg-rosebrand-500 text-white font-semibold";
-                tabCreate.className = "px-3 py-1 rounded-md text-cream-200 hover:text-white font-semibold";
+                form.classList.add("hidden"); listSec.classList.remove("hidden");
+                tabList.className = "px-3 py-1 rounded-md bg-lilac-500 text-white font-semibold";
+                tabCreate.className = "px-3 py-1 rounded-md text-lilac-200 hover:text-white font-semibold";
                 renderAdminList();
             }
         };
@@ -992,19 +1022,16 @@
             const row = document.createElement("div");
             row.className = "size-row flex items-center gap-2";
             row.innerHTML = `
-                <input type="text" placeholder="Size (misal: 38)" value="${sizeVal}" required class="size-input w-1/2 px-3 py-2 rounded-lg bg-white border border-cream-200 text-xs focus:outline-none focus:ring-2 focus:ring-rosebrand-400">
-                <input type="text" placeholder="Insole cm (misal: 24)" value="${cmVal}" required class="cm-input w-1/2 px-3 py-2 rounded-lg bg-white border border-cream-200 text-xs focus:outline-none focus:ring-2 focus:ring-rosebrand-400">
-                <button type="button" onclick="this.parentElement.remove()" class="p-2 rounded-lg text-red-500 hover:bg-red-50">
-                    <i data-lucide="trash-2" class="w-4 h-4"></i>
-                </button>
+                <input type="text" placeholder="Size (misal: 38)" value="${sizeVal}" required class="size-input w-1/2 px-3 py-2 rounded-lg bg-white border border-lilac-200 text-xs focus:outline-none focus:ring-2 focus:ring-lilac-400">
+                <input type="text" placeholder="Insole cm (misal: 24)" value="${cmVal}" required class="cm-input w-1/2 px-3 py-2 rounded-lg bg-white border border-lilac-200 text-xs focus:outline-none focus:ring-2 focus:ring-lilac-400">
+                <button type="button" onclick="this.parentElement.remove()" class="p-2 rounded-lg text-red-500 hover:bg-red-50"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
             `;
             container.appendChild(row);
             lucide.createIcons();
         };
 
         window.previewUploadedImage = (e) => {
-            const file = e.target.files[0];
-            if (!file) return;
+            const file = e.target.files[0]; if (!file) return;
             const reader = new FileReader();
             reader.onload = (ev) => {
                 const img = new Image();
@@ -1047,11 +1074,8 @@
         window.saveShoe = async (e) => {
             e.preventDefault();
             if (!currentUser) return alert("Silakan login admin terlebih dahulu.");
-
             const btn = document.getElementById("btnSaveShoe");
-            btn.disabled = true;
-            btn.textContent = "Menyimpan...";
-
+            btn.disabled = true; btn.textContent = "Menyimpan...";
             const editId = document.getElementById("editShoeId").value;
             const sizes = [];
             document.querySelectorAll("#sizeRowsContainer .size-row").forEach(row => {
@@ -1059,10 +1083,8 @@
                 const cm = row.querySelector(".cm-input").value.trim();
                 if (sz) sizes.push({ size: sz, cm: cm || "-" });
             });
-
             const imgUrl = document.getElementById("shoeImageUrl").value.trim();
-            const finalImage = uploadedBase64Image || imgUrl || "https://placehold.co/600x600/F6E8E8/543D30?text=Gallery+Bunda";
-
+            const finalImage = uploadedBase64Image || imgUrl || "https://placehold.co/600x600/F0E9F8/3D2658?text=Gallery+Bunda";
             const payload = {
                 name: document.getElementById("shoeName").value.trim(),
                 category: document.getElementById("shoeCategory").value,
@@ -1073,21 +1095,15 @@
                 sizes: sizes,
                 updatedAt: serverTimestamp()
             };
-
             try {
-                if (editId) {
-                    await updateDoc(doc(db, "shoes", editId), payload);
-                } else {
-                    payload.createdAt = serverTimestamp();
-                    await addDoc(shoesColRef, payload);
-                }
+                if (editId) await updateDoc(doc(db, "shoes", editId), payload);
+                else { payload.createdAt = serverTimestamp(); await addDoc(shoesColRef, payload); }
                 window.resetShoeForm();
                 window.switchAdminTab("list");
             } catch (err) {
                 alert("Gagal menyimpan ke Firestore: " + err.message);
             } finally {
-                btn.disabled = false;
-                btn.textContent = "Simpan ke Katalog";
+                btn.disabled = false; btn.textContent = "Simpan ke Katalog";
             }
         };
 
@@ -1095,23 +1111,21 @@
             const listEl = document.getElementById("adminCatalogList");
             if (!listEl) return;
             const realShoes = allShoes.filter(s => !s.isSample);
-
             if (realShoes.length === 0) {
-                listEl.innerHTML = `<div class="text-center py-8 text-sm text-cocoa-500">Belum ada data di Firestore. Klik tab <strong>Tambah / Edit</strong> untuk menambahkan sepatu pertama kamu!</div>`;
+                listEl.innerHTML = `<div class="text-center py-8 text-sm text-lilac-600">Belum ada data di Firestore. Klik tab <strong>Tambah / Edit</strong> untuk menambahkan sepatu pertama kamu!</div>`;
                 return;
             }
-
             listEl.innerHTML = realShoes.map(shoe => `
-                <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-cream-50 border border-cream-200">
+                <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-cream-50 border border-lilac-200">
                     <div class="flex items-center gap-3 min-w-0">
-                        <img src="${shoe.image}" alt="${shoe.name}" class="w-14 h-14 rounded-lg object-cover border border-cream-200 shrink-0">
+                        <img src="${shoe.image}" alt="${shoe.name}" class="w-14 h-14 rounded-lg object-cover border border-lilac-200 shrink-0">
                         <div class="min-w-0">
-                            <p class="font-semibold text-sm text-cocoa-800 truncate">${shoe.name}</p>
-                            <p class="text-xs text-cocoa-500">${shoe.category} • ${formatRupiah(shoe.price)} • <span class="${shoe.status === 'Disewa' ? 'text-amber-700' : 'text-green-700'} font-medium">${shoe.status}</span></p>
+                            <p class="font-semibold text-sm text-lilac-900 truncate">${shoe.name}</p>
+                            <p class="text-xs text-lilac-600">${shoe.category} • ${formatRupiah(shoe.price)}/hari • <span class="${shoe.status === 'Disewa' ? 'text-amber-700' : 'text-green-700'} font-medium">${shoe.status}</span></p>
                         </div>
                     </div>
                     <div class="flex items-center gap-1.5 shrink-0">
-                        <button onclick="editShoe('${shoe.id}')" class="px-3 py-1.5 rounded-lg bg-white border border-cream-300 text-cocoa-700 hover:bg-cream-100 text-xs font-semibold">Edit</button>
+                        <button onclick="editShoe('${shoe.id}')" class="px-3 py-1.5 rounded-lg bg-white border border-lilac-300 text-lilac-800 hover:bg-lilac-50 text-xs font-semibold">Edit</button>
                         <button onclick="deleteShoe('${shoe.id}')" class="px-3 py-1.5 rounded-lg bg-red-50 border border-red-200 text-red-600 hover:bg-red-100 text-xs font-semibold">Hapus</button>
                     </div>
                 </div>
@@ -1119,8 +1133,7 @@
         }
 
         window.editShoe = (id) => {
-            const shoe = allShoes.find(s => s.id === id);
-            if (!shoe) return;
+            const shoe = allShoes.find(s => s.id === id); if (!shoe) return;
             window.switchAdminTab("create");
             document.getElementById("editShoeId").value = shoe.id;
             document.getElementById("shoeName").value = shoe.name || "";
@@ -1141,11 +1154,7 @@
 
         window.deleteShoe = async (id) => {
             if (!confirm("Yakin ingin menghapus sepatu ini dari katalog?")) return;
-            try {
-                await deleteDoc(doc(db, "shoes", id));
-            } catch (err) {
-                alert("Gagal menghapus: " + err.message);
-            }
+            try { await deleteDoc(doc(db, "shoes", id)); } catch (err) { alert("Gagal menghapus: " + err.message); }
         };
     </script>
 </body>
