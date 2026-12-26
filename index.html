@@ -1,0 +1,1462 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery Bunda Sewa Sepatu - Katalog & Booking</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Inter & Playfair Display -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        cream: {
+                            50: '#FDFBF7',
+                            100: '#F8F3EB',
+                            200: '#EFE5D5',
+                            300: '#E3D1B8',
+                        },
+                        rosebrand: {
+                            100: '#F6E8E8',
+                            200: '#ECD1D1',
+                            400: '#D49A9A',
+                            500: '#C47E7E',
+                            600: '#A96262',
+                        },
+                        cocoa: {
+                            500: '#8C6D5A',
+                            600: '#6E5241',
+                            700: '#543D30',
+                            800: '#3B2B22',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: scale(0.96) translateY(10px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .modal-animate {
+            animation: modalFadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+    </style>
+</head>
+<body class="bg-cream-50 text-cocoa-800 font-sans antialiased selection:bg-rosebrand-200 selection:text-cocoa-800">
+
+    <!-- ==================== ADMIN BAR (Hanya Muncul Saat Admin Login) ==================== -->
+    <div id="adminBanner" class="hidden sticky top-0 z-50 bg-cocoa-800 text-white px-4 py-2.5 shadow-md border-b border-cocoa-700">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div class="flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-green-400 animate-pulse"></span>
+                <span class="font-semibold">Mode Admin Aktif</span>
+                <span id="adminEmailLabel" class="text-cream-200/80 hidden sm:inline"></span>
+            </div>
+            <div class="flex items-center gap-2">
+                <button onclick="openAdminDashboard('create')" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-rosebrand-500 hover:bg-rosebrand-600 text-white font-semibold transition-colors">
+                    <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                    Tambah Sepatu
+                </button>
+                <button onclick="openAdminDashboard('list')" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-cocoa-700 hover:bg-cocoa-600 text-cream-100 font-semibold transition-colors">
+                    <i data-lucide="layout-list" class="w-3.5 h-3.5"></i>
+                    Kelola Katalog
+                </button>
+                <button onclick="handleAdminLogout()" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-red-600/80 hover:bg-red-600 text-white font-semibold transition-colors">
+                    <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
+                    Logout
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== HEADER & NAVIGASI (Customer View Bersih) ==================== -->
+    <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-cream-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16 md:h-20">
+                <!-- Brand Logo -->
+                <a href="#beranda" class="flex items-center gap-2.5 group">
+                    <div class="w-10 h-10 rounded-full bg-rosebrand-100 flex items-center justify-center text-rosebrand-600 group-hover:bg-rosebrand-500 group-hover:text-white transition-colors">
+                        <i data-lucide="sparkles" class="w-5 h-5"></i>
+                    </div>
+                    <div class="leading-tight">
+                        <span class="font-serif text-lg md:text-xl font-bold text-cocoa-800 block tracking-tight">Gallery Bunda</span>
+                        <span class="text-[10px] md:text-xs font-medium tracking-widest uppercase text-rosebrand-600 block">Sewa Sepatu</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center gap-8">
+                    <a href="#beranda" class="text-sm font-medium text-cocoa-700 hover:text-rosebrand-600 transition-colors">Beranda</a>
+                    <a href="#katalog" class="text-sm font-medium text-cocoa-700 hover:text-rosebrand-600 transition-colors">Katalog Sepatu</a>
+                    <a href="#info" class="text-sm font-medium text-cocoa-700 hover:text-rosebrand-600 transition-colors">Info & Syarat Sewa</a>
+                </nav>
+
+                <!-- Action Button (WhatsApp Customer) -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <a id="headerWaLink" href="https://wa.me/6281234567890?text=Halo%20Admin%20Gallery%20Bunda,%20saya%20ingin%20tanya%20katalog%20sewa%20sepatu." target="_blank" rel="noopener noreferrer"
+                       class="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-green-600 text-white hover:bg-green-700 transition-all shadow-sm">
+                        <i data-lucide="message-circle" class="w-4 h-4"></i>
+                        <span class="hidden sm:inline">Tanya Admin</span>
+                        <span class="sm:hidden">WA</span>
+                    </a>
+                    <button onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-lg text-cocoa-700 hover:bg-cream-100 transition-colors" aria-label="Menu">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobileMenu" class="hidden md:hidden bg-white border-b border-cream-200 px-4 py-3 space-y-2 shadow-lg">
+            <a href="#beranda" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-sm font-medium text-cocoa-700 hover:bg-cream-100">Beranda</a>
+            <a href="#katalog" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-sm font-medium text-cocoa-700 hover:bg-cream-100">Katalog Sepatu</a>
+            <a href="#info" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-sm font-medium text-cocoa-700 hover:bg-cream-100">Info & Syarat Sewa</a>
+        </div>
+    </header>
+
+    <!-- ==================== HERO SECTION ==================== -->
+    <section id="beranda" class="relative overflow-hidden bg-gradient-to-br from-cream-100 via-white to-rosebrand-100/50 border-b border-cream-200">
+        <div class="absolute top-0 right-0 -translate-y-12 translate-x-12 w-72 h-72 rounded-full bg-rosebrand-200/30 blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-0 left-0 translate-y-12 -translate-x-12 w-72 h-72 rounded-full bg-cream-300/30 blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-20 lg:py-24 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                <div class="lg:col-span-7 text-center lg:text-left">
+                    <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white border border-rosebrand-200 text-rosebrand-600 text-xs font-semibold tracking-wide mb-5 shadow-sm">
+                        <i data-lucide="award" class="w-3.5 h-3.5"></i> Bersih, Higienis & Terawat
+                    </span>
+                    <h1 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-cocoa-800 leading-tight mb-4">
+                        Tampil Anggun di Setiap Acara Bersama <span class="text-rosebrand-600 italic">Gallery Bunda</span>
+                    </h1>
+                    <p class="text-cocoa-600 text-sm sm:text-base lg:text-lg max-w-2xl mx-auto lg:mx-0 mb-8 leading-relaxed">
+                        Solusi sewa sepatu berkualitas untuk pesta, wisuda, lamaran, kantor, hingga acara keluarga. Lengkap dengan panduan ukuran insole (CM) yang akurat dan booking mudah via WhatsApp.
+                    </p>
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3">
+                        <a href="#katalog" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-cocoa-800 text-white font-semibold text-sm hover:bg-cocoa-700 transition-all shadow-md hover:shadow-lg">
+                            <span>Lihat Katalog</span>
+                            <i data-lucide="arrow-down-right" class="w-4 h-4"></i>
+                        </a>
+                        <a href="#info" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-white text-cocoa-800 border border-cream-300 font-semibold text-sm hover:bg-cream-100 transition-all">
+                            <i data-lucide="info" class="w-4 h-4 text-rosebrand-500"></i>
+                            <span>Syarat & Ketentuan</span>
+                        </a>
+                    </div>
+                    <div class="mt-8 pt-6 border-t border-cream-200/80 grid grid-cols-3 gap-4 max-w-md mx-auto lg:mx-0">
+                        <div>
+                            <p class="font-serif text-xl sm:text-2xl font-bold text-cocoa-800">50+</p>
+                            <p class="text-[11px] sm:text-xs text-cocoa-500">Koleksi Sepatu</p>
+                        </div>
+                        <div>
+                            <p class="font-serif text-xl sm:text-2xl font-bold text-cocoa-800">3 Hari</p>
+                            <p class="text-[11px] sm:text-xs text-cocoa-500">Durasi Sewa</p>
+                        </div>
+                        <div>
+                            <p class="font-serif text-xl sm:text-2xl font-bold text-cocoa-800">100%</p>
+                            <p class="text-[11px] sm:text-xs text-cocoa-500">Siap Pakai</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-5 relative hidden sm:block">
+                    <div class="relative mx-auto max-w-sm lg:max-w-md">
+                        <div class="aspect-[4/5] rounded-3xl overflow-hidden shadow-2xl border-4 border-white bg-cream-200">
+                            <img src="https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=800&q=80" 
+                                 alt="Koleksi Sepatu Elegan Gallery Bunda" 
+                                 onerror="this.src='https://placehold.co/600x750/F6E8E8/543D30?text=Gallery+Bunda'"
+                                 class="w-full h-full object-cover hover:scale-105 transition-transform duration-700">
+                        </div>
+                        <div class="absolute -bottom-5 -left-6 bg-white p-4 rounded-2xl shadow-xl border border-cream-200 flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-green-100 text-green-600 flex items-center justify-center">
+                                <i data-lucide="message-circle" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs font-bold text-cocoa-800">Tanya Ketersediaan</p>
+                                <p class="text-[11px] text-cocoa-500">Respon Cepat Admin WA</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FILTER & KATALOG SEPATU ==================== -->
+    <main id="katalog" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+            <div>
+                <h2 class="font-serif text-2xl sm:text-3xl font-bold text-cocoa-800">Katalog Sepatu</h2>
+                <p class="text-xs sm:text-sm text-cocoa-500 mt-1">Klik produk untuk memilih ukuran (insole cm) dan cek ketersediaan via WhatsApp.</p>
+            </div>
+            <div class="flex items-center gap-2 self-start md:self-auto">
+                <span id="syncIndicator" class="hidden inline-flex items-center gap-1.5 text-[11px] font-medium text-cocoa-500 bg-cream-100 px-2.5 py-1 rounded-full">
+                    <span class="w-1.5 h-1.5 rounded-full bg-green-500"></span> Live
+                </span>
+                <p id="catalogCount" class="text-xs font-semibold text-rosebrand-600 bg-rosebrand-100 px-3 py-1.5 rounded-full">
+                    Memuat koleksi...
+                </p>
+            </div>
+        </div>
+
+        <!-- Search & Filter Bar -->
+        <div class="bg-white rounded-2xl p-4 sm:p-5 border border-cream-200 shadow-sm mb-8 space-y-4">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
+                <div class="md:col-span-6 relative">
+                    <i data-lucide="search" class="w-4 h-4 text-cocoa-500 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                    <input type="text" id="searchInput" oninput="applyFilters()" placeholder="Cari nama sepatu (contoh: Heels, Pantofel, Sneakers)..." 
+                           class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-cream-50 border border-cream-200 text-sm text-cocoa-800 placeholder:text-cocoa-500/60 focus:outline-none focus:ring-2 focus:ring-rosebrand-400 focus:border-transparent transition-all">
+                </div>
+
+                <div class="md:col-span-3 relative">
+                    <select id="categoryFilter" onchange="applyFilters()" 
+                            class="w-full px-3.5 py-2.5 rounded-xl bg-cream-50 border border-cream-200 text-sm text-cocoa-800 focus:outline-none focus:ring-2 focus:ring-rosebrand-400 transition-all">
+                        <option value="Semua">Semua Kategori</option>
+                        <option value="Heels">Heels</option>
+                        <option value="Pantofel">Pantofel</option>
+                        <option value="Sneakers">Sneakers</option>
+                        <option value="Sepatu Pesta">Sepatu Pesta</option>
+                        <option value="Sepatu Anak">Sepatu Anak</option>
+                    </select>
+                </div>
+
+                <div class="md:col-span-3 relative">
+                    <select id="sizeFilter" onchange="applyFilters()" 
+                            class="w-full px-3.5 py-2.5 rounded-xl bg-cream-50 border border-cream-200 text-sm text-cocoa-800 focus:outline-none focus:ring-2 focus:ring-rosebrand-400 transition-all">
+                        <option value="Semua">Semua Ukuran (Size)</option>
+                        <option value="32">Size 32</option>
+                        <option value="33">Size 33</option>
+                        <option value="34">Size 34</option>
+                        <option value="36">Size 36</option>
+                        <option value="37">Size 37</option>
+                        <option value="38">Size 38</option>
+                        <option value="39">Size 39</option>
+                        <option value="40">Size 40</option>
+                        <option value="41">Size 41</option>
+                        <option value="42">Size 42</option>
+                        <option value="43">Size 43</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" id="categoryPills">
+                <button onclick="selectCategoryPill('Semua')" data-cat="Semua" class="cat-pill px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap bg-cocoa-800 text-white transition-all">Semua</button>
+                <button onclick="selectCategoryPill('Heels')" data-cat="Heels" class="cat-pill px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap bg-cream-100 text-cocoa-700 hover:bg-cream-200 transition-all">Heels</button>
+                <button onclick="selectCategoryPill('Sepatu Pesta')" data-cat="Sepatu Pesta" class="cat-pill px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap bg-cream-100 text-cocoa-700 hover:bg-cream-200 transition-all">Sepatu Pesta</button>
+                <button onclick="selectCategoryPill('Pantofel')" data-cat="Pantofel" class="cat-pill px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap bg-cream-100 text-cocoa-700 hover:bg-cream-200 transition-all">Pantofel</button>
+                <button onclick="selectCategoryPill('Sneakers')" data-cat="Sneakers" class="cat-pill px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap bg-cream-100 text-cocoa-700 hover:bg-cream-200 transition-all">Sneakers</button>
+                <button onclick="selectCategoryPill('Sepatu Anak')" data-cat="Sepatu Anak" class="cat-pill px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap bg-cream-100 text-cocoa-700 hover:bg-cream-200 transition-all">Sepatu Anak</button>
+            </div>
+        </div>
+
+        <!-- Product Grid -->
+        <div id="catalogGrid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-5">
+            <!-- Loading skeleton -->
+            <div class="col-span-full py-12 text-center text-cocoa-500 text-sm">
+                Memuat katalog sepatu terbaru...
+            </div>
+        </div>
+
+        <!-- Empty State -->
+        <div id="emptyState" class="hidden text-center py-16 bg-white rounded-2xl border border-cream-200">
+            <div class="w-16 h-16 mx-auto rounded-full bg-cream-100 flex items-center justify-center text-cocoa-500 mb-3">
+                <i data-lucide="search-x" class="w-8 h-8"></i>
+            </div>
+            <h3 class="font-serif text-lg font-bold text-cocoa-800">Sepatu tidak ditemukan</h3>
+            <p class="text-sm text-cocoa-500 mt-1 mb-4">Coba ubah kata kunci pencarian atau filter ukuran Anda.</p>
+            <button onclick="resetFilters()" class="px-5 py-2 rounded-full bg-rosebrand-500 text-white text-xs font-semibold hover:bg-rosebrand-600 transition-colors">
+                Reset Filter
+            </button>
+        </div>
+    </main>
+
+    <!-- ==================== SEKSI INFO GALLERY & SYARAT SEWA ==================== -->
+    <section id="info" class="bg-white border-t border-cream-200 py-14 md:py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-xs font-semibold uppercase tracking-widest text-rosebrand-600">Informasi Penting</span>
+                <h2 class="font-serif text-2xl sm:text-3xl font-bold text-cocoa-800 mt-2">Tentang Gallery Bunda & Syarat Sewa</h2>
+                <p class="text-sm text-cocoa-500 mt-2">Mohon baca ketentuan berikut sebelum melakukan booking agar proses penyewaan berjalan lancar dan nyaman.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <div class="bg-cream-50 rounded-2xl p-6 border border-cream-200 flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-rosebrand-100 text-rosebrand-600 flex items-center justify-center mb-4">
+                            <i data-lucide="store" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-serif text-xl font-bold text-cocoa-800 mb-3">Jam Operasional & Lokasi</h3>
+                        <ul class="space-y-3 text-sm text-cocoa-600">
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="clock" class="w-4 h-4 text-rosebrand-500 shrink-0 mt-0.5"></i>
+                                <div>
+                                    <span class="font-semibold text-cocoa-800 block">Senin - Minggu</span>
+                                    <span>09.00 - 20.00 WIB</span>
+                                </div>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="map-pin" class="w-4 h-4 text-rosebrand-500 shrink-0 mt-0.5"></i>
+                                <div>
+                                    <span class="font-semibold text-cocoa-800 block">Alamat Gallery</span>
+                                    <span>Jl. Mawar Melati No. 12, Surabaya, Jawa Timur (Dapat di-fitting langsung di tempat)</span>
+                                </div>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="phone" class="w-4 h-4 text-rosebrand-500 shrink-0 mt-0.5"></i>
+                                <div>
+                                    <span class="font-semibold text-cocoa-800 block">WhatsApp Admin</span>
+                                    <span>+62 812-3456-7890</span>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                    <a href="https://wa.me/6281234567890?text=Halo%20Admin%20Gallery%20Bunda,%20saya%20mau%20tanya%20lokasi%20dan%20info%20sewa%20sepatu." target="_blank" rel="noopener noreferrer"
+                       class="mt-6 w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-green-600 hover:bg-green-700 text-white text-sm font-semibold transition-colors">
+                        <i data-lucide="message-circle" class="w-4 h-4"></i>
+                        Chat Admin via WA
+                    </a>
+                </div>
+
+                <div class="bg-cream-50 rounded-2xl p-6 border border-cream-200 lg:col-span-2">
+                    <div class="w-12 h-12 rounded-xl bg-cocoa-800 text-white flex items-center justify-center mb-4">
+                        <i data-lucide="file-check-2" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-cocoa-800 mb-4">Syarat & Ketentuan Booking</h3>
+                    
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+                        <div class="bg-white p-4 rounded-xl border border-cream-200">
+                            <div class="flex items-center gap-2 font-semibold text-cocoa-800 mb-1.5">
+                                <i data-lucide="calendar-check" class="w-4 h-4 text-rosebrand-500"></i>
+                                <span>Booking & Pembayaran DP</span>
+                            </div>
+                            <p class="text-cocoa-600 text-xs leading-relaxed">
+                                Booking dianggap sah setelah membayar <strong>DP minimal 50%</strong> dari harga sewa. Pelunasan dilakukan saat pengambilan sepatu.
+                            </p>
+                        </div>
+
+                        <div class="bg-white p-4 rounded-xl border border-cream-200">
+                            <div class="flex items-center gap-2 font-semibold text-cocoa-800 mb-1.5">
+                                <i data-lucide="credit-card" class="w-4 h-4 text-rosebrand-500"></i>
+                                <span>Jaminan Penyewaan</span>
+                            </div>
+                            <p class="text-cocoa-600 text-xs leading-relaxed">
+                                Wajib meninggalkan <strong>1 kartu identitas asli (KTP/SIM/Kartu Pelajar)</strong> yang masih berlaku. Jaminan dikembalikan saat sepatu kembali.
+                            </p>
+                        </div>
+
+                        <div class="bg-white p-4 rounded-xl border border-cream-200">
+                            <div class="flex items-center gap-2 font-semibold text-cocoa-800 mb-1.5">
+                                <i data-lucide="clock-4" class="w-4 h-4 text-rosebrand-500"></i>
+                                <span>Durasi & Denda Keterlambatan</span>
+                            </div>
+                            <p class="text-cocoa-600 text-xs leading-relaxed">
+                                Durasi sewa standar adalah <strong>3 hari</strong> (H-1 ambil, H acara, H+1 kembali). Keterlambatan dikenakan denda <strong>Rp 15.000 / hari</strong>.
+                            </p>
+                        </div>
+
+                        <div class="bg-white p-4 rounded-xl border border-cream-200">
+                            <div class="flex items-center gap-2 font-semibold text-cocoa-800 mb-1.5">
+                                <i data-lucide="sparkles" class="w-4 h-4 text-rosebrand-500"></i>
+                                <span>Perawatan (Tidak Perlu Dicuci)</span>
+                            </div>
+                            <p class="text-cocoa-600 text-xs leading-relaxed">
+                                Sepatu <strong>tidak perlu dicuci</strong> saat dikembalikan. Harap jaga kebersihan; kerusakan berat/hilang menjadi tanggung jawab penyewa.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER (Terdapat Link Admin Login yang Tersembunyi/Rapi) ==================== -->
+    <footer class="bg-cocoa-800 text-cream-100 py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="text-center md:text-left">
+                <span class="font-serif text-xl font-bold text-white block">Gallery Bunda Sewa Sepatu</span>
+                <p class="text-xs text-cream-200/80 mt-1">Elegan, Nyaman, Higienis & Terpercaya.</p>
+            </div>
+            
+            <div class="flex items-center gap-4">
+                <a href="https://wa.me/6281234567890?text=Halo%20Admin%20Gallery%20Bunda,%20saya%20ingin%20tanya%20katalog%20sewa%20sepatu." target="_blank" rel="noopener noreferrer"
+                   class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-green-600 hover:bg-green-500 text-white text-xs font-semibold transition-all shadow-md">
+                    <i data-lucide="message-circle" class="w-4 h-4"></i>
+                    WhatsApp Admin
+                </a>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-8 pt-6 border-t border-cocoa-700 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-cream-200/60">
+            <span>&copy; <span id="currentYear"></span> Gallery Bunda Sewa Sepatu. Hak Cipta Dilindungi.</span>
+            <!-- Link kecil & tidak mencolok khusus Admin -->
+            <button onclick="openAdminEntry()" class="text-cream-200/50 hover:text-cream-100 underline-offset-4 hover:underline transition-colors flex items-center gap-1">
+                <i data-lucide="lock" class="w-3 h-3"></i>
+                <span id="footerAdminText">Admin Login</span>
+            </button>
+        </div>
+    </footer>
+
+    <!-- ==================== MODAL DETAIL PRODUK (Customer View) ==================== -->
+    <div id="productModal" class="fixed inset-0 z-50 hidden bg-cocoa-800/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
+        <div class="modal-animate bg-white rounded-3xl max-w-3xl w-full overflow-hidden shadow-2xl border border-cream-200 my-auto max-h-[92vh] flex flex-col">
+            <div class="flex items-center justify-between px-5 py-3.5 border-b border-cream-200 bg-cream-50">
+                <span id="modalCategoryBadge" class="text-xs font-semibold text-rosebrand-600 bg-rosebrand-100 px-3 py-1 rounded-full">Kategori</span>
+                <button onclick="closeProductModal()" class="p-1.5 rounded-full text-cocoa-600 hover:bg-cream-200 transition-colors" aria-label="Tutup">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <div class="overflow-y-auto p-5 sm:p-6">
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+                    <div class="md:col-span-5">
+                        <div class="aspect-square rounded-2xl overflow-hidden bg-cream-100 border border-cream-200">
+                            <img id="modalImage" src="" alt="Foto Sepatu" class="w-full h-full object-cover">
+                        </div>
+                    </div>
+
+                    <div class="md:col-span-7 flex flex-col justify-between">
+                        <div>
+                            <h3 id="modalTitle" class="font-serif text-xl sm:text-2xl font-bold text-cocoa-800">Nama Sepatu</h3>
+                            <p id="modalPrice" class="text-xl sm:text-2xl font-bold text-rosebrand-600 mt-1">Rp 50.000 <span class="text-xs font-normal text-cocoa-500">/ 3 hari</span></p>
+                            
+                            <div class="mt-3 flex items-center gap-2">
+                                <span id="modalStatusBadge" class="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-1 rounded-full bg-green-100 text-green-700">
+                                    <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i> Tersedia
+                                </span>
+                            </div>
+
+                            <p id="modalDesc" class="text-sm text-cocoa-600 mt-4 leading-relaxed">
+                                Deskripsi sepatu...
+                            </p>
+
+                            <div class="mt-5">
+                                <div class="flex items-center justify-between mb-2">
+                                    <span class="text-xs font-bold uppercase tracking-wider text-cocoa-800">Pilih Ukuran & Insole (CM)</span>
+                                    <span class="text-[11px] text-rosebrand-600 font-medium">*Wajib pilih 1 ukuran</span>
+                                </div>
+                                <div id="modalSizesContainer" class="flex flex-wrap gap-2">
+                                    <!-- Size buttons generated via JS -->
+                                </div>
+                                <p id="selectedSizeInfo" class="text-xs text-cocoa-500 mt-2 bg-cream-50 px-3 py-2 rounded-lg border border-cream-200 hidden">
+                                    Ukuran terpilih: <strong id="selectedSizeText" class="text-cocoa-800">-</strong>
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="mt-6 pt-4 border-t border-cream-200 flex flex-col gap-2.5">
+                            <a id="btnAskWA" href="#" target="_blank" rel="noopener noreferrer" onclick="return validateSizeBeforeWA(event)"
+                               class="w-full inline-flex items-center justify-center gap-2 py-3.5 px-5 rounded-xl bg-green-600 hover:bg-green-700 text-white font-semibold text-sm shadow-md transition-all">
+                                <i data-lucide="message-circle" class="w-5 h-5"></i>
+                                <span>Tanya Ketersediaan (WhatsApp)</span>
+                            </a>
+                            <!-- Tombol Admin hanya muncul jika Admin telah login -->
+                            <div id="modalAdminActions" class="hidden grid grid-cols-2 gap-2 pt-1">
+                                <button onclick="editProductFromModal()" class="inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-cream-100 hover:bg-cream-200 text-cocoa-800 font-semibold text-xs border border-cream-300 transition-colors">
+                                    <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+                                    Edit Sepatu
+                                </button>
+                                <button onclick="requestDeleteProduct(activeProduct?.id, activeProduct?.name)" class="inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-red-50 hover:bg-red-100 text-red-600 font-semibold text-xs border border-red-200 transition-colors">
+                                    <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                                    Hapus Sepatu
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL LOGIN ADMIN (Firebase Auth) ==================== -->
+    <div id="adminLoginModal" class="fixed inset-0 z-50 hidden bg-cocoa-800/70 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="modal-animate bg-white rounded-3xl max-w-md w-full overflow-hidden shadow-2xl border border-cream-200">
+            <div class="bg-cocoa-800 px-6 py-5 text-white flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-full bg-rosebrand-500/20 flex items-center justify-center text-rosebrand-200">
+                        <i data-lucide="shield-check" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-serif text-lg font-bold">Login Admin Gallery</h3>
+                        <p class="text-[11px] text-cream-200/80">Area khusus pengelola katalog</p>
+                    </div>
+                </div>
+                <button onclick="closeAdminLoginModal()" class="p-1 rounded-full text-cream-200 hover:bg-cocoa-700 transition-colors">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <div class="p-6 space-y-4">
+                <form id="adminLoginForm" onsubmit="handleEmailLogin(event)" class="space-y-3.5">
+                    <div>
+                        <label class="block text-xs font-bold text-cocoa-700 mb-1">Email Admin</label>
+                        <input type="email" id="loginEmail" required placeholder="admin@gallerybunda.com"
+                               class="w-full px-3.5 py-2.5 rounded-xl bg-cream-50 border border-cream-200 text-sm focus:outline-none focus:ring-2 focus:ring-rosebrand-400">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-cocoa-700 mb-1">Password</label>
+                        <input type="password" id="loginPassword" required placeholder="••••••••"
+                               class="w-full px-3.5 py-2.5 rounded-xl bg-cream-50 border border-cream-200 text-sm focus:outline-none focus:ring-2 focus:ring-rosebrand-400">
+                    </div>
+                    <p id="loginErrorMsg" class="hidden text-xs text-red-600 bg-red-50 border border-red-200 px-3 py-2 rounded-lg"></p>
+                    <button type="submit" id="btnEmailLogin" class="w-full py-3 rounded-xl bg-cocoa-800 hover:bg-cocoa-700 text-white font-semibold text-sm shadow-md transition-colors">
+                        Masuk ke Dashboard Admin
+                    </button>
+                </form>
+
+                <div class="relative flex py-1 items-center">
+                    <div class="flex-grow border-t border-cream-200"></div>
+                    <span class="flex-shrink mx-3 text-[11px] text-cocoa-400">ATAU</span>
+                    <div class="flex-grow border-t border-cream-200"></div>
+                </div>
+
+                <button type="button" onclick="handleGoogleLogin()" class="w-full inline-flex items-center justify-center gap-2.5 py-2.5 px-4 rounded-xl bg-white hover:bg-cream-50 text-cocoa-800 font-semibold text-sm border border-cream-300 shadow-sm transition-colors">
+                    <i data-lucide="chrome" class="w-4 h-4 text-rosebrand-600"></i>
+                    <span>Masuk dengan Google</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL DASHBOARD ADMIN (CRUD Real-time Firestore) ==================== -->
+    <div id="adminDashboardModal" class="fixed inset-0 z-50 hidden bg-cocoa-800/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
+        <div class="modal-animate bg-white rounded-3xl max-w-3xl w-full overflow-hidden shadow-2xl border border-cream-200 my-auto max-h-[92vh] flex flex-col">
+            <!-- Header -->
+            <div class="flex items-center justify-between px-6 py-4 border-b border-cream-200 bg-cocoa-800 text-white">
+                <div class="flex items-center gap-2.5">
+                    <i data-lucide="layout-dashboard" class="w-5 h-5 text-rosebrand-200"></i>
+                    <div>
+                        <h3 class="font-serif text-lg font-bold leading-tight">Dashboard Admin - Kelola Katalog</h3>
+                        <p class="text-[11px] text-cream-200/80">Perubahan langsung tampil di HP semua customer secara real-time</p>
+                    </div>
+                </div>
+                <button onclick="closeAdminDashboard()" class="p-1.5 rounded-full text-cream-200 hover:bg-cocoa-700 transition-colors">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Tabs -->
+            <div class="flex border-b border-cream-200 bg-cream-50 px-6 pt-3 gap-2">
+                <button id="tabBtnCreate" onclick="switchAdminTab('create')" class="px-4 py-2.5 text-xs font-bold rounded-t-xl border-b-2 border-rosebrand-500 text-rosebrand-600 bg-white">
+                    + Tambah / Edit Sepatu
+                </button>
+                <button id="tabBtnList" onclick="switchAdminTab('list')" class="px-4 py-2.5 text-xs font-bold rounded-t-xl border-b-2 border-transparent text-cocoa-500 hover:text-cocoa-800">
+                    Daftar Katalog (<span id="adminListCount">0</span>)
+                </button>
+            </div>
+
+            <!-- Tab 1: Form Tambah / Edit -->
+            <form id="adminShoeForm" onsubmit="handleSaveShoe(event)" class="overflow-y-auto p-6 space-y-4">
+                <input type="hidden" id="editShoeId" value="">
+                <div class="flex items-center justify-between">
+                    <h4 id="formHeading" class="font-serif text-base font-bold text-cocoa-800">Tambah Koleksi Sepatu Baru</h4>
+                    <button type="button" id="btnCancelEdit" onclick="resetAdminForm()" class="hidden text-xs text-rosebrand-600 hover:underline font-medium">Batal Edit</button>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold text-cocoa-700 mb-1">Nama Sepatu *</label>
+                        <input type="text" id="inputName" required placeholder="Contoh: Heels Pesta Bella" 
+                               class="w-full px-3.5 py-2.5 rounded-xl bg-cream-50 border border-cream-200 text-sm focus:outline-none focus:ring-2 focus:ring-rosebrand-400">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-cocoa-700 mb-1">Kategori *</label>
+                        <select id="inputCategory" required 
+                                class="w-full px-3.5 py-2.5 rounded-xl bg-cream-50 border border-cream-200 text-sm focus:outline-none focus:ring-2 focus:ring-rosebrand-400">
+                            <option value="Heels">Heels</option>
+                            <option value="Pantofel">Pantofel</option>
+                            <option value="Sneakers">Sneakers</option>
+                            <option value="Sepatu Pesta">Sepatu Pesta</option>
+                            <option value="Sepatu Anak">Sepatu Anak</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold text-cocoa-700 mb-1">Harga Sewa / 3 Hari (Rp) *</label>
+                        <input type="number" id="inputPrice" required min="1000" step="1000" placeholder="Contoh: 55000" 
+                               class="w-full px-3.5 py-2.5 rounded-xl bg-cream-50 border border-cream-200 text-sm focus:outline-none focus:ring-2 focus:ring-rosebrand-400">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-cocoa-700 mb-1">Status Ketersediaan</label>
+                        <select id="inputStatus" 
+                                class="w-full px-3.5 py-2.5 rounded-xl bg-cream-50 border border-cream-200 text-sm focus:outline-none focus:ring-2 focus:ring-rosebrand-400">
+                            <option value="Tersedia">Tersedia</option>
+                            <option value="Terbatas">Terbatas</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Dynamic Size + CM Rows -->
+                <div class="bg-cream-50 p-4 rounded-xl border border-cream-200 space-y-2.5">
+                    <div class="flex items-center justify-between">
+                        <label class="block text-xs font-bold text-cocoa-700">Daftar Ukuran & Panjang Insole (CM) *</label>
+                        <button type="button" onclick="addSizeRow()" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-rosebrand-100 text-rosebrand-700 hover:bg-rosebrand-200 text-[11px] font-semibold transition-colors">
+                            <i data-lucide="plus" class="w-3 h-3"></i> Tambah Baris
+                        </button>
+                    </div>
+                    <div id="dynamicSizeRows" class="space-y-2">
+                        <!-- Baris size dinamis -->
+                    </div>
+                </div>
+
+                <!-- Image Upload (Auto-compress Base64) OR URL -->
+                <div class="bg-cream-50 p-4 rounded-xl border border-cream-200 space-y-3">
+                    <label class="block text-xs font-bold text-cocoa-700">Foto Sepatu</label>
+                    <div class="flex items-center gap-3">
+                        <img id="imagePreview" src="https://placehold.co/100x100/F6E8E8/543D30?text=Preview" alt="Preview" class="w-16 h-16 rounded-xl object-cover border border-cream-300 bg-white shrink-0">
+                        <div class="flex-1 space-y-2">
+                            <input type="file" id="inputImageFile" accept="image/*" onchange="handleFilePreview(event)"
+                                   class="w-full text-xs text-cocoa-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-full file:border-0 file:text-xs file:font-semibold file:bg-rosebrand-100 file:text-rosebrand-700 hover:file:bg-rosebrand-200 cursor-pointer">
+                            <input type="url" id="inputImageUrl" oninput="handleUrlPreview(this.value)" placeholder="Atau tempel Link Gambar (URL) di sini..." 
+                                   class="w-full px-3 py-1.5 rounded-lg bg-white border border-cream-200 text-xs focus:outline-none focus:ring-2 focus:ring-rosebrand-400">
+                        </div>
+                    </div>
+                    <p class="text-[10px] text-cocoa-500">File foto yang diunggah otomatis dikompres agar cepat dimuat dan ringan disimpan.</p>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-cocoa-700 mb-1">Deskripsi & Kondisi Sepatu *</label>
+                    <textarea id="inputDesc" required rows="3" placeholder="Jelaskan bahan, tinggi hak, kenyamanan, dan kondisi sepatu..." 
+                              class="w-full px-3.5 py-2.5 rounded-xl bg-cream-50 border border-cream-200 text-sm focus:outline-none focus:ring-2 focus:ring-rosebrand-400"></textarea>
+                </div>
+
+                <div class="flex gap-3 pt-2">
+                    <button type="submit" id="btnSaveShoe" class="flex-1 inline-flex items-center justify-center gap-2 py-3 rounded-xl bg-cocoa-800 hover:bg-cocoa-700 text-white font-semibold text-sm shadow-md transition-colors">
+                        <i data-lucide="save" class="w-4 h-4"></i>
+                        <span>Simpan ke Katalog</span>
+                    </button>
+                </div>
+            </form>
+
+            <!-- Tab 2: List Kelola Sepatu -->
+            <div id="adminListSection" class="hidden overflow-y-auto p-6 space-y-3">
+                <div id="adminShoesList" class="space-y-3">
+                    <!-- Item list generated by JS -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL KONFIRMASI HAPUS (Tanpa confirm() browser) ==================== -->
+    <div id="deleteConfirmModal" class="fixed inset-0 z-[60] hidden bg-cocoa-800/70 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="modal-animate bg-white rounded-2xl max-w-sm w-full p-6 text-center shadow-2xl border border-cream-200">
+            <div class="w-12 h-12 mx-auto rounded-full bg-red-100 text-red-600 flex items-center justify-center mb-3">
+                <i data-lucide="trash-2" class="w-6 h-6"></i>
+            </div>
+            <h4 class="font-serif text-lg font-bold text-cocoa-800">Hapus Sepatu Ini?</h4>
+            <p id="deleteConfirmName" class="text-xs text-cocoa-500 mt-1 mb-5">Item akan dihapus secara permanen dari katalog customer.</p>
+            <div class="flex gap-2">
+                <button onclick="closeDeleteConfirm()" class="flex-1 py-2.5 rounded-xl bg-cream-100 hover:bg-cream-200 text-cocoa-700 font-semibold text-xs transition-colors">
+                    Batal
+                </button>
+                <button onclick="confirmDeleteAction()" class="flex-1 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white font-semibold text-xs transition-colors">
+                    Ya, Hapus
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== CUSTOM TOAST NOTIFICATION ==================== -->
+    <div id="toast" class="fixed bottom-5 right-5 z-[70] hidden transform transition-all duration-300">
+        <div class="bg-cocoa-800 text-white px-5 py-3 rounded-2xl shadow-xl flex items-center gap-2.5 text-sm font-medium border border-cocoa-600">
+            <i id="toastIcon" data-lucide="check-circle" class="w-4 h-4 text-green-400"></i>
+            <span id="toastMessage">Berhasil!</span>
+        </div>
+    </div>
+
+    <!-- ==================== JAVASCRIPT & FIREBASE MODULE ==================== -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import {
+            getAuth,
+            signInAnonymously,
+            signInWithCustomToken,
+            signInWithEmailAndPassword,
+            GoogleAuthProvider,
+            signInWithPopup,
+            signOut,
+            onAuthStateChanged
+        } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import {
+            getFirestore,
+            collection,
+            doc,
+            addDoc,
+            updateDoc,
+            deleteDoc,
+            onSnapshot
+        } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // Konfigurasi Nomor WhatsApp Admin (Ubah sesuai nomor bisnis Anda)
+        const ADMIN_WA_NUMBER = "6281234567890";
+
+        // Data Awal Default (Ditambahkan otomatis ke Firestore jika koleksi masih kosong)
+        const DEFAULT_SHOES = [
+            {
+                name: "Nude Stiletto Heels Elegan",
+                category: "Heels",
+                price: 55000,
+                status: "Tersedia",
+                image: "https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=600&q=80",
+                description: "Heels cantik warna nude dengan tinggi hak 7 cm. Sol empuk anti pegal, sangat cocok untuk acara wisuda, lamaran, atau kondangan.",
+                sizes: ["36 (23 cm)", "37 (23.5 cm)", "38 (24 cm)", "39 (24.5 cm)", "40 (25 cm)"]
+            },
+            {
+                name: "Classic Black Leather Pantofel",
+                category: "Pantofel",
+                price: 50000,
+                status: "Tersedia",
+                image: "https://images.unsplash.com/photo-1614252235316-8c857d38b5f4?auto=format&fit=crop&w=600&q=80",
+                description: "Pantofel kulit sintetis premium berwarna hitam mengkilap. Tampilan rapi dan formal untuk interview kerja, sidang skripsi, atau acara resmi.",
+                sizes: ["39 (24.5 cm)", "40 (25 cm)", "41 (26 cm)", "42 (26.5 cm)", "43 (27.5 cm)"]
+            },
+            {
+                name: "Sparkle Silver Sepatu Pesta",
+                category: "Sepatu Pesta",
+                price: 65000,
+                status: "Terbatas",
+                image: "https://images.unsplash.com/photo-1560343090-f0409e92791a?auto=format&fit=crop&w=600&q=80",
+                description: "Sepatu pesta mewah dengan aksen glitter silver lembut. Memberikan kesan glamor tanpa berlebihan saat dipadukan dengan kebaya atau dress.",
+                sizes: ["37 (23.5 cm)", "38 (24 cm)", "39 (24.5 cm)"]
+            },
+            {
+                name: "Clean White Minimalist Sneakers",
+                category: "Sneakers",
+                price: 45000,
+                status: "Tersedia",
+                image: "https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&w=600&q=80",
+                description: "Sneakers putih bersih bergaya kasual modern. Sangat ringan dan nyaman untuk pemotretan outdoor, prewedding santai, maupun jalan-jalan.",
+                sizes: ["37 (23.5 cm)", "38 (24 cm)", "39 (24.5 cm)", "40 (25 cm)", "41 (26 cm)"]
+            },
+            {
+                name: "Dusty Rose Block Heels",
+                category: "Heels",
+                price: 55000,
+                status: "Tersedia",
+                image: "https://images.unsplash.com/photo-1535043934128-cf0b28d52f95?auto=format&fit=crop&w=600&q=80",
+                description: "Heels hak tahu (5 cm) warna dusty rose yang manis dan stabil. Nyaman digunakan berdiri berjam-jam untuk bridesmaid atau pesta keluarga.",
+                sizes: ["36 (23 cm)", "37 (23.5 cm)", "38 (24 cm)", "39 (24.5 cm)"]
+            },
+            {
+                name: "Princess Pearl Sepatu Anak",
+                category: "Sepatu Anak",
+                price: 40000,
+                status: "Tersedia",
+                image: "https://images.unsplash.com/photo-1514989940723-e8e51635b782?auto=format&fit=crop&w=600&q=80",
+                description: "Sepatu pesta anak yang lembut dengan strap perekat mudah dipakai. Sol karet anti-selip sehingga aman dan nyaman untuk si kecil.",
+                sizes: ["32 (20 cm)", "33 (20.5 cm)", "34 (21.5 cm)"]
+            }
+        ];
+
+        // Inisialisasi Firebase menggunakan variabel environment
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+        const firebaseConfig = typeof __firebase_config !== 'undefined'
+            ? JSON.parse(__firebase_config)
+            : {};
+
+        let app, db, auth, shoesColRef;
+        let shoesData = [];
+        let activeProduct = null;
+        let selectedSizeStr = "";
+        let isAdminLoggedIn = false;
+        let compressedBase64Image = "";
+        let pendingDeleteId = null;
+        let seededDefault = false;
+
+        try {
+            app = initializeApp(firebaseConfig);
+            db = getFirestore(app);
+            auth = getAuth(app);
+            shoesColRef = collection(db, 'artifacts', appId, 'public', 'data', 'shoes');
+        } catch (err) {
+            console.error("Firebase init error:", err);
+        }
+
+        // Format Rupiah
+        function formatRupiah(number) {
+            return "Rp " + Number(number).toLocaleString("id-ID");
+        }
+
+        // Toast Notification
+        function showToast(msg, iconName = "check-circle", iconColor = "text-green-400") {
+            const toast = document.getElementById("toast");
+            const toastMsg = document.getElementById("toastMessage");
+            const toastIcon = document.getElementById("toastIcon");
+
+            toastMsg.textContent = msg;
+            toastIcon.setAttribute("data-lucide", iconName);
+            toastIcon.className = `w-4 h-4 ${iconColor}`;
+            lucide.createIcons();
+
+            toast.classList.remove("hidden");
+            setTimeout(() => {
+                toast.classList.add("hidden");
+            }, 3500);
+        }
+
+        // Update UI saat status Admin berubah
+        function updateAdminUI(user) {
+            isAdminLoggedIn = Boolean(user && !user.isAnonymous);
+            const banner = document.getElementById("adminBanner");
+            const footerAdminText = document.getElementById("footerAdminText");
+            const modalAdminActions = document.getElementById("modalAdminActions");
+            const emailLabel = document.getElementById("adminEmailLabel");
+
+            if (isAdminLoggedIn) {
+                banner.classList.remove("hidden");
+                footerAdminText.textContent = "Dashboard Admin";
+                if (emailLabel) emailLabel.textContent = user.email ? `(${user.email})` : "";
+                if (modalAdminActions && activeProduct) modalAdminActions.classList.remove("hidden");
+            } else {
+                banner.classList.add("hidden");
+                footerAdminText.textContent = "Admin Login";
+                if (modalAdminActions) modalAdminActions.classList.add("hidden");
+            }
+            lucide.createIcons();
+        }
+
+        // Autentikasi awal & listener real-time Firestore
+        async function initApp() {
+            document.getElementById("currentYear").textContent = new Date().getFullYear();
+            document.getElementById("headerWaLink").href = `https://wa.me/${ADMIN_WA_NUMBER}?text=${encodeURIComponent("Halo Admin Gallery Bunda, saya ingin tanya katalog sewa sepatu.")}`;
+            lucide.createIcons();
+
+            if (!auth || !db) {
+                shoesData = DEFAULT_SHOES.map((s, idx) => ({ id: "local-" + idx, ...s }));
+                renderCatalog(shoesData);
+                return;
+            }
+
+            try {
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    await signInWithCustomToken(auth, __initial_auth_token);
+                } else {
+                    await signInAnonymously(auth);
+                }
+            } catch (authErr) {
+                console.warn("Initial anonymous/token auth failed:", authErr);
+            }
+
+            onAuthStateChanged(auth, (user) => {
+                updateAdminUI(user);
+            });
+
+            // Subscribe real-time ke koleksi sepatu Firestore
+            onSnapshot(
+                shoesColRef,
+                async (snapshot) => {
+                    document.getElementById("syncIndicator").classList.remove("hidden");
+                    if (snapshot.empty && !seededDefault) {
+                        seededDefault = true;
+                        const currentUser = auth.currentUser;
+                        if (currentUser) {
+                            try {
+                                for (const item of DEFAULT_SHOES) {
+                                    await addDoc(shoesColRef, {
+                                        ...item,
+                                        createdAt: Date.now()
+                                    });
+                                }
+                            } catch (seedErr) {
+                                console.warn("Gagal seed data awal:", seedErr);
+                                shoesData = DEFAULT_SHOES.map((s, i) => ({ id: "default-" + i, ...s }));
+                                applyFilters();
+                            }
+                        }
+                        return;
+                    }
+
+                    const loaded = [];
+                    snapshot.forEach((docSnap) => {
+                        loaded.push({ id: docSnap.id, ...docSnap.data() });
+                    });
+                    loaded.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+                    shoesData = loaded;
+                    applyFilters();
+                    renderAdminList();
+                },
+                (error) => {
+                    console.error("Firestore snapshot error:", error);
+                    shoesData = DEFAULT_SHOES.map((s, i) => ({ id: "fallback-" + i, ...s }));
+                    applyFilters();
+                }
+            );
+
+            // Cek jika URL memiliki hash #admin
+            if (window.location.hash === "#admin") {
+                openAdminEntry();
+            }
+            window.addEventListener("hashchange", () => {
+                if (window.location.hash === "#admin") {
+                    openAdminEntry();
+                }
+            });
+        }
+
+        // Render Grid Katalog (Customer View)
+        function renderCatalog(list) {
+            const grid = document.getElementById("catalogGrid");
+            const emptyState = document.getElementById("emptyState");
+            const countLabel = document.getElementById("catalogCount");
+
+            countLabel.textContent = `Menampilkan ${list.length} koleksi`;
+            grid.innerHTML = "";
+
+            if (list.length === 0) {
+                emptyState.classList.remove("hidden");
+                return;
+            }
+            emptyState.classList.add("hidden");
+
+            list.forEach(shoe => {
+                const isAvailable = shoe.status === "Tersedia";
+                const badgeClass = isAvailable 
+                    ? "bg-green-100 text-green-700 border-green-200" 
+                    : "bg-amber-100 text-amber-700 border-amber-200";
+
+                const card = document.createElement("div");
+                card.className = "group bg-white rounded-2xl border border-cream-200 overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col cursor-pointer";
+                card.onclick = () => openProductModal(shoe.id);
+
+                card.innerHTML = `
+                    <div class="relative aspect-square bg-cream-100 overflow-hidden">
+                        <img src="${shoe.image}" 
+                             alt="${shoe.name}" 
+                             onerror="this.src='https://placehold.co/400x400/F6E8E8/543D30?text=Gallery+Bunda'"
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-full text-[10px] font-bold border shadow-sm ${badgeClass}">
+                            ${shoe.status || "Tersedia"}
+                        </span>
+                    </div>
+                    <div class="p-3 sm:p-4 flex flex-col flex-1 justify-between">
+                        <div>
+                            <span class="text-[10px] sm:text-xs font-medium text-rosebrand-600 uppercase tracking-wider">${shoe.category}</span>
+                            <h3 class="font-semibold text-cocoa-800 text-xs sm:text-sm md:text-base line-clamp-2 mt-0.5 leading-snug group-hover:text-rosebrand-600 transition-colors">
+                                ${shoe.name}
+                            </h3>
+                        </div>
+                        <div class="mt-3 pt-2.5 border-t border-cream-100 flex flex-col gap-2">
+                            <div class="flex items-baseline justify-between">
+                                <span class="font-bold text-rosebrand-600 text-sm sm:text-base">${formatRupiah(shoe.price)}</span>
+                                <span class="text-[10px] text-cocoa-500">/ 3 hari</span>
+                            </div>
+                            <button type="button" class="w-full py-1.5 sm:py-2 rounded-xl bg-cream-100 group-hover:bg-cocoa-800 group-hover:text-white text-cocoa-700 text-[11px] sm:text-xs font-semibold transition-colors">
+                                Lihat Detail & Size
+                            </button>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // Filter & Pencarian
+        window.applyFilters = function() {
+            const keyword = document.getElementById("searchInput").value.toLowerCase().trim();
+            const category = document.getElementById("categoryFilter").value;
+            const size = document.getElementById("sizeFilter").value;
+
+            document.querySelectorAll(".cat-pill").forEach(btn => {
+                if (btn.dataset.cat === category) {
+                    btn.className = "cat-pill px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap bg-cocoa-800 text-white transition-all";
+                } else {
+                    btn.className = "cat-pill px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap bg-cream-100 text-cocoa-700 hover:bg-cream-200 transition-all";
+                }
+            });
+
+            const filtered = shoesData.filter(shoe => {
+                const matchKeyword = (shoe.name || "").toLowerCase().includes(keyword) || (shoe.category || "").toLowerCase().includes(keyword);
+                const matchCategory = category === "Semua" || shoe.category === category;
+                const sizesArr = Array.isArray(shoe.sizes) ? shoe.sizes : [];
+                const matchSize = size === "Semua" || sizesArr.some(s => s.startsWith(size + " ") || s === size);
+                return matchKeyword && matchCategory && matchSize;
+            });
+
+            renderCatalog(filtered);
+        };
+
+        window.selectCategoryPill = function(cat) {
+            document.getElementById("categoryFilter").value = cat;
+            applyFilters();
+        };
+
+        window.resetFilters = function() {
+            document.getElementById("searchInput").value = "";
+            document.getElementById("categoryFilter").value = "Semua";
+            document.getElementById("sizeFilter").value = "Semua";
+            applyFilters();
+        };
+
+        // Modal Detail Produk
+        window.openProductModal = function(id) {
+            const shoe = shoesData.find(s => s.id === id);
+            if (!shoe) return;
+
+            activeProduct = shoe;
+            selectedSizeStr = "";
+
+            document.getElementById("modalCategoryBadge").textContent = shoe.category;
+            const imgEl = document.getElementById("modalImage");
+            imgEl.src = shoe.image;
+            imgEl.onerror = function() {
+                this.src = "https://placehold.co/600x600/F6E8E8/543D30?text=Gallery+Bunda";
+            };
+            document.getElementById("modalTitle").textContent = shoe.name;
+            document.getElementById("modalPrice").innerHTML = `${formatRupiah(shoe.price)} <span class="text-xs font-normal text-cocoa-500">/ 3 hari</span>`;
+            document.getElementById("modalDesc").textContent = shoe.description;
+
+            const statusBadge = document.getElementById("modalStatusBadge");
+            if (shoe.status === "Tersedia") {
+                statusBadge.className = "inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-1 rounded-full bg-green-100 text-green-700";
+                statusBadge.innerHTML = `<i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i> Tersedia`;
+            } else {
+                statusBadge.className = "inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-1 rounded-full bg-amber-100 text-amber-700";
+                statusBadge.innerHTML = `<i data-lucide="alert-circle" class="w-3.5 h-3.5"></i> Stok Terbatas`;
+            }
+
+            const sizesContainer = document.getElementById("modalSizesContainer");
+            sizesContainer.innerHTML = "";
+            (shoe.sizes || []).forEach(sizeText => {
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.className = "size-btn px-3 py-2 rounded-xl text-xs font-semibold border border-cream-300 bg-cream-50 text-cocoa-700 hover:border-rosebrand-500 transition-all";
+                btn.textContent = sizeText;
+                btn.onclick = () => selectSize(btn, sizeText);
+                sizesContainer.appendChild(btn);
+            });
+
+            document.getElementById("selectedSizeInfo").classList.add("hidden");
+            const modalAdminActions = document.getElementById("modalAdminActions");
+            if (isAdminLoggedIn) {
+                modalAdminActions.classList.remove("hidden");
+            } else {
+                modalAdminActions.classList.add("hidden");
+            }
+
+            updateWALink();
+            document.getElementById("productModal").classList.remove("hidden");
+            document.body.classList.add("overflow-hidden");
+            lucide.createIcons();
+        };
+
+        window.closeProductModal = function() {
+            document.getElementById("productModal").classList.add("hidden");
+            document.body.classList.remove("overflow-hidden");
+        };
+
+        function selectSize(clickedBtn, sizeText) {
+            selectedSizeStr = sizeText;
+            document.querySelectorAll(".size-btn").forEach(btn => {
+                btn.className = "size-btn px-3 py-2 rounded-xl text-xs font-semibold border border-cream-300 bg-cream-50 text-cocoa-700 hover:border-rosebrand-500 transition-all";
+            });
+            clickedBtn.className = "size-btn px-3 py-2 rounded-xl text-xs font-semibold border-2 border-rosebrand-500 bg-rosebrand-100 text-rosebrand-700 shadow-sm transition-all";
+
+            document.getElementById("selectedSizeText").textContent = sizeText;
+            document.getElementById("selectedSizeInfo").classList.remove("hidden");
+            updateWALink();
+        }
+
+        function updateWALink() {
+            if (!activeProduct) return;
+            const sizeLabel = selectedSizeStr || "(Belum dipilih)";
+            const message = `Halo Admin Gallery Bunda Sewa Sepatu! Saya ingin tanya ketersediaan sepatu:\n\n` +
+                            `• Nama Sepatu: ${activeProduct.name}\n` +
+                            `• Ukuran: ${sizeLabel}\n` +
+                            `• Harga Sewa: ${formatRupiah(activeProduct.price)} / 3 hari\n\n` +
+                            `Apakah masih tersedia untuk tanggal acara saya? Terima kasih!`;
+            const url = `https://wa.me/${ADMIN_WA_NUMBER}?text=${encodeURIComponent(message)}`;
+            document.getElementById("btnAskWA").href = url;
+        }
+
+        window.validateSizeBeforeWA = function(event) {
+            if (!selectedSizeStr) {
+                event.preventDefault();
+                showToast("Silakan pilih ukuran (size) sepatu terlebih dahulu!", "alert-circle", "text-amber-400");
+                return false;
+            }
+            return true;
+        };
+
+        // ==================== ADMIN AUTH FLOW ====================
+        window.openAdminEntry = function() {
+            if (isAdminLoggedIn) {
+                openAdminDashboard("list");
+            } else {
+                document.getElementById("loginErrorMsg").classList.add("hidden");
+                document.getElementById("adminLoginModal").classList.remove("hidden");
+                document.body.classList.add("overflow-hidden");
+                lucide.createIcons();
+            }
+        };
+
+        window.closeAdminLoginModal = function() {
+            document.getElementById("adminLoginModal").classList.add("hidden");
+            document.body.classList.remove("overflow-hidden");
+        };
+
+        window.handleEmailLogin = async function(event) {
+            event.preventDefault();
+            const email = document.getElementById("loginEmail").value.trim();
+            const password = document.getElementById("loginPassword").value;
+            const errEl = document.getElementById("loginErrorMsg");
+            const btn = document.getElementById("btnEmailLogin");
+
+            errEl.classList.add("hidden");
+            btn.disabled = true;
+            btn.textContent = "Memverifikasi...";
+
+            try {
+                await signInWithEmailAndPassword(auth, email, password);
+                closeAdminLoginModal();
+                document.getElementById("adminLoginForm").reset();
+                showToast("Berhasil login sebagai Admin!", "check-circle", "text-green-400");
+                openAdminDashboard("create");
+            } catch (err) {
+                errEl.textContent = "Email atau password salah, atau akun belum terdaftar di Firebase Auth.";
+                errEl.classList.remove("hidden");
+            } finally {
+                btn.disabled = false;
+                btn.textContent = "Masuk ke Dashboard Admin";
+            }
+        };
+
+        window.handleGoogleLogin = async function() {
+            const errEl = document.getElementById("loginErrorMsg");
+            errEl.classList.add("hidden");
+            try {
+                const provider = new GoogleAuthProvider();
+                await signInWithPopup(auth, provider);
+                closeAdminLoginModal();
+                showToast("Berhasil login Admin dengan Google!", "check-circle", "text-green-400");
+                openAdminDashboard("create");
+            } catch (err) {
+                errEl.textContent = "Login Google dibatalkan atau belum diaktifkan pada proyek Firebase.";
+                errEl.classList.remove("hidden");
+            }
+        };
+
+        window.handleAdminLogout = async function() {
+            try {
+                await signOut(auth);
+                await signInAnonymously(auth);
+                closeAdminDashboard();
+                showToast("Berhasil logout dari Mode Admin.", "log-out", "text-cream-200");
+            } catch (err) {
+                console.error("Logout error:", err);
+            }
+        };
+
+        // ==================== ADMIN DASHBOARD & CRUD ====================
+        window.openAdminDashboard = function(defaultTab = "create") {
+            if (!isAdminLoggedIn) {
+                openAdminEntry();
+                return;
+            }
+            document.getElementById("adminDashboardModal").classList.remove("hidden");
+            document.body.classList.add("overflow-hidden");
+            if (defaultTab === "create" && !document.getElementById("editShoeId").value) {
+                if (document.getElementById("dynamicSizeRows").children.length === 0) {
+                    addSizeRow("37", "23.5");
+                    addSizeRow("38", "24");
+                }
+            }
+            switchAdminTab(defaultTab);
+            renderAdminList();
+            lucide.createIcons();
+        };
+
+        window.closeAdminDashboard = function() {
+            document.getElementById("adminDashboardModal").classList.add("hidden");
+            document.body.classList.remove("overflow-hidden");
+        };
+
+        window.switchAdminTab = function(tab) {
+            const form = document.getElementById("adminShoeForm");
+            const list = document.getElementById("adminListSection");
+            const btnCreate = document.getElementById("tabBtnCreate");
+            const btnList = document.getElementById("tabBtnList");
+
+            if (tab === "create") {
+                form.classList.remove("hidden");
+                list.classList.add("hidden");
+                btnCreate.className = "px-4 py-2.5 text-xs font-bold rounded-t-xl border-b-2 border-rosebrand-500 text-rosebrand-600 bg-white";
+                btnList.className = "px-4 py-2.5 text-xs font-bold rounded-t-xl border-b-2 border-transparent text-cocoa-500 hover:text-cocoa-800";
+            } else {
+                form.classList.add("hidden");
+                list.classList.remove("hidden");
+                btnList.className = "px-4 py-2.5 text-xs font-bold rounded-t-xl border-b-2 border-rosebrand-500 text-rosebrand-600 bg-white";
+                btnCreate.className = "px-4 py-2.5 text-xs font-bold rounded-t-xl border-b-2 border-transparent text-cocoa-500 hover:text-cocoa-800";
+            }
+        };
+
+        // Dynamic Size + CM Rows
+        window.addSizeRow = function(sizeVal = "", cmVal = "") {
+            const container = document.getElementById("dynamicSizeRows");
+            const row = document.createElement("div");
+            row.className = "flex items-center gap-2 size-row";
+            row.innerHTML = `
+                <input type="text" placeholder="Size (mis: 38)" value="${sizeVal}" class="row-size w-1/3 px-3 py-2 rounded-lg bg-white border border-cream-200 text-xs focus:outline-none focus:ring-2 focus:ring-rosebrand-400">
+                <input type="text" placeholder="Panjang cm (mis: 24)" value="${cmVal}" class="row-cm flex-1 px-3 py-2 rounded-lg bg-white border border-cream-200 text-xs focus:outline-none focus:ring-2 focus:ring-rosebrand-400">
+                <button type="button" onclick="this.parentElement.remove()" class="p-2 rounded-lg text-red-500 hover:bg-red-50 transition-colors" aria-label="Hapus baris">
+                    <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                </button>
+            `;
+            container.appendChild(row);
+            lucide.createIcons();
+        };
+
+        // Kompresi gambar ke Base64 agar ringan disimpan di Firestore (< 1MB)
+        window.handleFilePreview = function(event) {
+            const file = event.target.files?.[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = new Image();
+                img.onload = function() {
+                    const canvas = document.createElement("canvas");
+                    const maxDim = 600;
+                    let width = img.width;
+                    let height = img.height;
+                    if (width > height && width > maxDim) {
+                        height = Math.round((height * maxDim) / width);
+                        width = maxDim;
+                    } else if (height > maxDim) {
+                        width = Math.round((width * maxDim) / height);
+                        height = maxDim;
+                    }
+                    canvas.width = width;
+                    canvas.height = height;
+                    const ctx = canvas.getContext("2d");
+                    ctx.drawImage(img, 0, 0, width, height);
+                    compressedBase64Image = canvas.toDataURL("image/jpeg", 0.72);
+                    document.getElementById("imagePreview").src = compressedBase64Image;
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        };
+
+        window.handleUrlPreview = function(url) {
+            if (url.trim()) {
+                compressedBase64Image = "";
+                document.getElementById("imagePreview").src = url.trim();
+            }
+        };
+
+        window.resetAdminForm = function() {
+            document.getElementById("adminShoeForm").reset();
+            document.getElementById("editShoeId").value = "";
+            document.getElementById("formHeading").textContent = "Tambah Koleksi Sepatu Baru";
+            document.getElementById("btnCancelEdit").classList.add("hidden");
+            document.getElementById("imagePreview").src = "https://placehold.co/100x100/F6E8E8/543D30?text=Preview";
+            compressedBase64Image = "";
+            const rows = document.getElementById("dynamicSizeRows");
+            rows.innerHTML = "";
+            addSizeRow("37", "23.5");
+            addSizeRow("38", "24");
+        };
+
+        window.handleSaveShoe = async function(event) {
+            event.preventDefault();
+            if (!isAdminLoggedIn) {
+                showToast("Harap login sebagai Admin terlebih dahulu.", "alert-circle", "text-amber-400");
+                return;
+            }
+
+            const editId = document.getElementById("editShoeId").value;
+            const name = document.getElementById("inputName").value.trim();
+            const category = document.getElementById("inputCategory").value;
+            const price = parseInt(document.getElementById("inputPrice").value, 10);
+            const status = document.getElementById("inputStatus").value;
+            const description = document.getElementById("inputDesc").value.trim();
+            const urlInput = document.getElementById("inputImageUrl").value.trim();
+
+            // Kumpulkan baris size + cm
+            const sizes = [];
+            document.querySelectorAll("#dynamicSizeRows .size-row").forEach(row => {
+                const sz = row.querySelector(".row-size").value.trim();
+                const cm = row.querySelector(".row-cm").value.trim();
+                if (sz) {
+                    sizes.push(cm ? `${sz} (${cm.replace(/cm/gi, '').trim()} cm)` : sz);
+                }
+            });
+
+            if (sizes.length === 0) {
+                showToast("Tambahkan minimal 1 ukuran sepatu.", "alert-circle", "text-amber-400");
+                return;
+            }
+
+            const finalImage = compressedBase64Image || urlInput || "https://placehold.co/600x600/F6E8E8/543D30?text=" + encodeURIComponent(name);
+            const btn = document.getElementById("btnSaveShoe");
+            btn.disabled = true;
+
+            try {
+                const payload = {
+                    name,
+                    category,
+                    price,
+                    status,
+                    description,
+                    sizes,
+                    image: finalImage,
+                    updatedAt: Date.now()
+                };
+
+                if (editId) {
+                    await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'shoes', editId), payload);
+                    showToast("Sepatu berhasil diperbarui!", "check-circle", "text-green-400");
+                } else {
+                    payload.createdAt = Date.now();
+                    await addDoc(shoesColRef, payload);
+                    showToast("Sepatu baru berhasil ditambahkan!", "check-circle", "text-green-400");
+                }
+                resetAdminForm();
+                switchAdminTab("list");
+            } catch (err) {
+                console.error("Save shoe error:", err);
+                showToast("Gagal menyimpan ke database. Cek koneksi Anda.", "alert-circle", "text-red-400");
+            } finally {
+                btn.disabled = false;
+            }
+        };
+
+        function renderAdminList() {
+            const container = document.getElementById("adminShoesList");
+            const countSpan = document.getElementById("adminListCount");
+            if (!container) return;
+
+            countSpan.textContent = shoesData.length;
+            container.innerHTML = "";
+
+            if (shoesData.length === 0) {
+                container.innerHTML = `<p class="text-center text-xs text-cocoa-500 py-8">Belum ada koleksi sepatu.</p>`;
+                return;
+            }
+
+            shoesData.forEach(shoe => {
+                const row = document.createElement("div");
+                row.className = "flex items-center gap-3 p-3 rounded-2xl bg-cream-50 border border-cream-200";
+                row.innerHTML = `
+                    <img src="${shoe.image}" onerror="this.src='https://placehold.co/100x100/F6E8E8/543D30?text=Foto'" class="w-14 h-14 rounded-xl object-cover border border-cream-300 shrink-0">
+                    <div class="flex-1 min-w-0">
+                        <p class="font-semibold text-sm text-cocoa-800 truncate">${shoe.name}</p>
+                        <p class="text-xs text-rosebrand-600 font-bold">${formatRupiah(shoe.price)} <span class="text-cocoa-500 font-normal">• ${shoe.category}</span></p>
+                    </div>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                        <button type="button" onclick="populateEditForm('${shoe.id}')" class="p-2 rounded-lg bg-white border border-cream-300 text-cocoa-700 hover:bg-cream-100 transition-colors" title="Edit">
+                            <i data-lucide="pencil" class="w-4 h-4"></i>
+                        </button>
+                        <button type="button" onclick="requestDeleteProduct('${shoe.id}', '${(shoe.name || '').replace(/'/g, "\\'")}')" class="p-2 rounded-lg bg-red-50 border border-red-200 text-red-600 hover:bg-red-100 transition-colors" title="Hapus">
+                            <i data-lucide="trash-2" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                `;
+                container.appendChild(row);
+            });
+            lucide.createIcons();
+        }
+
+        window.populateEditForm = function(id) {
+            const shoe = shoesData.find(s => s.id === id);
+            if (!shoe) return;
+
+            document.getElementById("editShoeId").value = shoe.id;
+            document.getElementById("inputName").value = shoe.name || "";
+            document.getElementById("inputCategory").value = shoe.category || "Heels";
+            document.getElementById("inputPrice").value = shoe.price || 50000;
+            document.getElementById("inputStatus").value = shoe.status || "Tersedia";
+            document.getElementById("inputDesc").value = shoe.description || "";
+
+            if (shoe.image && shoe.image.startsWith("data:")) {
+                compressedBase64Image = shoe.image;
+                document.getElementById("inputImageUrl").value = "";
+            } else {
+                compressedBase64Image = "";
+                document.getElementById("inputImageUrl").value = shoe.image || "";
+            }
+            document.getElementById("imagePreview").src = shoe.image || "https://placehold.co/100x100/F6E8E8/543D30?text=Preview";
+
+            const rowsContainer = document.getElementById("dynamicSizeRows");
+            rowsContainer.innerHTML = "";
+            (shoe.sizes || []).forEach(s => {
+                const match = s.match(/^([^\(]+)\(([^cC\)]+)/);
+                if (match) {
+                    addSizeRow(match[1].trim(), match[2].trim());
+                } else {
+                    addSizeRow(s, "");
+                }
+            });
+
+            document.getElementById("formHeading").textContent = "Edit Sepatu: " + shoe.name;
+            document.getElementById("btnCancelEdit").classList.remove("hidden");
+            openAdminDashboard("create");
+        };
+
+        window.editProductFromModal = function() {
+            if (!activeProduct) return;
+            const id = activeProduct.id;
+            closeProductModal();
+            populateEditForm(id);
+        };
+
+        // Konfirmasi Hapus (Custom Modal)
+        window.requestDeleteProduct = function(id, name) {
+            if (!isAdminLoggedIn || !id) return;
+            pendingDeleteId = id;
+            document.getElementById("deleteConfirmName").textContent = `Apakah Anda yakin ingin menghapus "${name}" dari katalog?`;
+            document.getElementById("deleteConfirmModal").classList.remove("hidden");
+            lucide.createIcons();
+        };
+
+        window.closeDeleteConfirm = function() {
+            pendingDeleteId = null;
+            document.getElementById("deleteConfirmModal").classList.add("hidden");
+        };
+
+        window.confirmDeleteAction = async function() {
+            if (!pendingDeleteId) return;
+            const targetId = pendingDeleteId;
+            closeDeleteConfirm();
+            try {
+                await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'shoes', targetId));
+                if (activeProduct && activeProduct.id === targetId) {
+                    closeProductModal();
+                }
+                showToast("Sepatu berhasil dihapus dari katalog.", "trash-2", "text-rosebrand-300");
+            } catch (err) {
+                console.error("Delete error:", err);
+                showToast("Gagal menghapus sepatu.", "alert-circle", "text-red-400");
+            }
+        };
+
+        window.toggleMobileMenu = function() {
+            document.getElementById("mobileMenu").classList.toggle("hidden");
+        };
+
+        window.addEventListener("DOMContentLoaded", initApp);
+    </script>
+</body>
+</html>
